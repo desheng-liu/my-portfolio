@@ -17,7 +17,7 @@ Desheng Liu's personal portfolio. A static, single-page Astro site hosted on Clo
 
 ## Design rules
 
-- Dark, quiet and editorial, inspired by Squarespace: near-black background, warm off-white text, large light-weight sans type (Inter Tight) with italic serif accents (Instrument Serif) in a soft sand color, hairline dividers, pill buttons with arrows, lots of whitespace.
+- Light, warm and editorial, inspired by Squarespace: warm off-white background (not pure white), near-black text, large light-weight sans type (Inter Tight) with italic serif accents (Instrument Serif) in a clay color, hairline dividers, pill buttons with arrows, lots of whitespace.
 - Type-led: no stock imagery or emoji. Subtle motion only (line reveals, fades, slow glow).
 - Tone: a personal "about me" site in first person, warm and plain. Not a sales pitch. Do not lead with impact statistics or metrics.
 - Respect `prefers-reduced-motion` for any new animation.

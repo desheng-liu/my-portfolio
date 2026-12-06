@@ -8,16 +8,10 @@ const links = {
 
 const resume = 'https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkKV/view';
 
-const interests = [
-  { name: 'Basketball', line: 'Intramurals at UT and pickup runs whenever I can find one. I love a game that rewards showing up and playing together.' },
-  { name: 'Soccer', line: 'Another way to stay competitive and a good reason to be outside. Always up for a match.' },
-  { name: 'Video games', line: 'My favorite way to unwind, and probably where my love of systems and how they fit together started.' },
-];
-
 const journey = [
   { when: 'Class of 2025', title: 'The University of Texas at Austin', text: 'Studied Electrical & Computer Engineering with a certificate in Data Sciences. Outside class I mentored kids through SEEK and served as concertmaster of the university orchestra.' },
   { when: 'Summers 2023 – 2024', title: 'Internships', text: 'Built real software for real users at JPMorgan Chase in Houston and Austin, and at Southwest Airlines in Dallas. This is where I learned what it takes to ship.' },
-  { when: 'August 2025', title: 'Capital One, Dallas', text: 'Joined as a software engineer, working on backend services and cloud infrastructure for auto finance. Back home in Dallas.' },
+  { when: 'August 2025', title: 'Capital One, Dallas', text: 'Joined as a software engineer, working on backend services and cloud infrastructure for auto finance.' },
   { when: 'February 2026', title: 'AWS Certified', text: 'Earned the Solutions Architect Associate certification to go deeper on the cloud side of the job.' },
 ];
 ---
@@ -33,8 +27,8 @@ const journey = [
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style is:global>
     :root {
-      --bg: #0c0c0d; --panel: #141415; --text: #f1eee8; --muted: #8e8a83; --dim: #5d5a55; --line: rgba(241,238,232,.12);
-      --sand: #e6d5b0;
+      --bg: #f3f0e9; --panel: #eae6dd; --text: #1b1a18; --muted: #6c675f; --dim: #a29c92; --line: rgba(27,26,24,.14);
+      --sand: #a5603a;
       --sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; --serif: 'Instrument Serif', Georgia, serif;
       --ease: cubic-bezier(.2,.8,.2,1);
     }
@@ -43,22 +37,22 @@ const journey = [
     body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; }
-    ::selection { background: var(--sand); color: #111; }
+    ::selection { background: var(--sand); color: #fff; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
     @media (max-width: 700px) { .wrap { padding: 0 22px; } }
     em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--sand); letter-spacing: -.01em; }
 
     /* nav */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
-    nav.solid { background: rgba(12,12,13,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
+    nav.solid { background: rgba(243,240,233,.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
     nav .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .brand { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
     .nl { display: flex; align-items: center; gap: 36px; font-size: .95rem; color: var(--muted); }
     .nl a:hover { color: var(--text); }
     .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; font-size: .95rem; font-weight: 500; border: 1px solid var(--text); transition: .35s var(--ease); background: transparent; color: var(--text); }
-    .pill:hover { background: var(--text); color: #0c0c0d; }
-    .pill.solid { background: var(--text); color: #0c0c0d; }
-    .pill.solid:hover { background: var(--sand); border-color: var(--sand); }
+    .pill:hover { background: var(--text); color: var(--bg); }
+    .pill.solid { background: var(--text); color: var(--bg); }
+    .pill.solid:hover { background: var(--sand); border-color: var(--sand); color: #fff; }
     .pill .ar { transition: transform .35s var(--ease); display: inline-block; }
     .pill:hover .ar { transform: translateX(4px); }
     @media (max-width: 760px) { .nl a:not(.pill) { display: none; } }
@@ -66,7 +60,7 @@ const journey = [
     /* hero */
     .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 0 72px; position: relative; overflow: hidden; }
     .glow { position: absolute; width: 1100px; height: 1100px; right: -380px; top: -420px; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(230,213,176,.20), rgba(230,213,176,.05) 45%, transparent 68%); animation: drift 18s ease-in-out infinite alternate; }
+      background: radial-gradient(circle, rgba(214,170,120,.35), rgba(214,170,120,.10) 45%, transparent 68%); animation: drift 18s ease-in-out infinite alternate; }
     @keyframes drift { to { transform: translate(-80px, 60px) scale(1.08); } }
     .hero .wrap { position: relative; width: 100%; }
     .where { font-size: 1rem; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
@@ -98,15 +92,6 @@ const journey = [
     .tools span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-size: .95rem; color: var(--muted); transition: .3s; }
     .tools span:hover { color: var(--text); border-color: var(--text); }
 
-    /* interests */
-    .list { border-top: 1px solid var(--line); margin-top: 8px; }
-    .it { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 38px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: padding .5s var(--ease); }
-    .it h3 { font-weight: 300; font-size: clamp(2.2rem, 5.6vw, 4.6rem); letter-spacing: -.045em; line-height: 1; color: var(--muted); transition: color .4s, transform .5s var(--ease); }
-    .it p { color: var(--muted); font-size: 1.1rem; max-width: 440px; transition: color .4s; }
-    .it:hover h3 { color: var(--text); transform: translateX(14px); }
-    .it:hover p { color: var(--text); }
-    @media (max-width: 760px) { .it { grid-template-columns: 1fr; padding: 30px 0; } .it:hover h3 { transform: none; } }
-
     /* journey */
     .jr { display: grid; grid-template-columns: 200px 1fr; gap: 24px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
     .jr:last-child { border-bottom: 1px solid var(--line); }
@@ -125,7 +110,7 @@ const journey = [
     footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--dim); font-size: .9rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-    .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 16px); background: var(--text); color: #0c0c0d; font-size: .9rem; font-weight: 500; padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .4s var(--ease); z-index: 100; }
+    .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 16px); background: var(--text); color: var(--bg); font-size: .9rem; font-weight: 500; padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .4s var(--ease); z-index: 100; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     .rv { opacity: 0; transform: translateY(36px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
@@ -172,8 +157,8 @@ const journey = [
       <div class="wrap row">
         <div class="lbl rv"><i>01</i>About</div>
         <div>
-          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and a Dallas kid at heart. <span>I like to build things that work, and I like the people and the games that make me better at it.</span></p>
-          <p class="sm rv">My day job is backend services and cloud infrastructure. My free time is basketball, soccer and video games, usually one of the three. I try to learn something every week and I'm happiest when I'm building alongside people who care about doing it well.</p>
+          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and I grew up in Houston. <span>I like to build things that work, and I like the people and the games that make me better at it.</span></p>
+          <p class="sm rv">By day I work on backend services and cloud infrastructure. I'm happiest when I'm building alongside people who care about doing it well.</p>
         </div>
       </div>
     </section>
@@ -191,14 +176,9 @@ const journey = [
 
     <section class="s" id="outside">
       <div class="wrap">
-        <div class="row" style="margin-bottom:56px">
+        <div class="row">
           <div class="lbl rv"><i>03</i>Outside of work</div>
           <p class="big rv">When I'm not coding, <span>I'm playing. Basketball, soccer or video games, one of the three.</span></p>
-        </div>
-        <div class="list rv">
-          {interests.map((i) => (
-            <div class="it"><h3>{i.name}</h3><p>{i.line}</p></div>
-          ))}
         </div>
       </div>
     </section>
