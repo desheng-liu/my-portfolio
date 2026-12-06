@@ -6,26 +6,19 @@ const links = {
   email: import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'deshengliu9203@gmail.com',
 };
 
-const statement = "I build software that people can trust. Backend services, cloud infrastructure and the interfaces on top, designed carefully and built to last. Reliability isn't a feature. It's the whole point.";
+const resume = 'https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkKV/view';
 
-const projects = [
-  { name: 'MockHelp', tag: 'AI product', line: 'Interview practice that talks back.', blurb: 'AI-driven mock interviews for tech professionals. Practice behavioral and technical rounds and get personalized, human-like feedback.', stack: ['Next.js', 'TypeScript', 'Flask', 'PostgreSQL', 'GPT-4'], size: 'wide' },
-  { name: 'Dealer Exception Service', tag: 'Backend · Capital One', line: 'Flexibility for the people closest to dealers.', blurb: 'A service that lets account managers handle premium dealer programs, supporting auto lending across thousands of dealerships.', stack: ['Java Spring', 'AWS'], size: 'tall' },
-  { name: 'Validation Framework', tag: 'Platform · Capital One', line: 'One standard, everywhere.', blurb: 'A Java Spring input validation framework that closes data-handling gaps across core backend systems and became a shared standard.', stack: ['Java Spring'], size: 'tall' },
-  { name: 'Cloud Infrastructure', tag: 'AWS · Capital One', line: 'Highly available by design.', blurb: 'Scalable AWS architecture with load balancers, Fargate services, tight security groups, geo-aware traffic routing and disaster recovery runbooks.', stack: ['ALB', 'Fargate', 'Security Groups', 'Route policies'], size: 'wide' },
+const interests = [
+  { name: 'Basketball', line: 'Intramurals at UT and pickup runs whenever I can find one. I love a game that rewards showing up and playing together.' },
+  { name: 'Soccer', line: 'Another way to stay competitive and a good reason to be outside. Always up for a match.' },
+  { name: 'Video games', line: 'My favorite way to unwind, and probably where my love of systems and how they fit together started.' },
 ];
 
-const roles = [
-  { co: 'Capital One', role: 'Junior Software Engineer', when: 'Aug 2025 – Present', pts: 'Designing and building backend services and AWS infrastructure for auto finance, including on-call ownership of production systems.' },
-  { co: 'JPMorgan Chase', role: 'Software Engineering Intern', when: '2023 – 2024', pts: 'Built a cloud-native product catalog feature with React and Java Spring, plus a failure-management microservice with REST APIs, SQL and Jenkins CI/CD.' },
-  { co: 'Southwest Airlines', role: 'Software Engineering Intern', when: 'Jan – Apr 2024', pts: 'Prototyped an Awards & Badges feature for southwest.com using React, AWS Lambda and Flask.' },
-];
-
-const stack = [
-  ['Languages', 'Java, Python, JavaScript, SQL, C / C++, Assembly, HTML / CSS'],
-  ['Frameworks', 'React, Next.js, Spring, Flask'],
-  ['Data & Cloud', 'AWS, DynamoDB, PostgreSQL'],
-  ['Tools', 'Claude Code, Windsurf, Git, CI/CD, Jenkins, Atlassian'],
+const journey = [
+  { when: 'Class of 2025', title: 'The University of Texas at Austin', text: 'Studied Electrical & Computer Engineering with a certificate in Data Sciences. Outside class I mentored kids through SEEK and served as concertmaster of the university orchestra.' },
+  { when: 'Summers 2023 – 2024', title: 'Internships', text: 'Built real software for real users at JPMorgan Chase in Houston and Austin, and at Southwest Airlines in Dallas. This is where I learned what it takes to ship.' },
+  { when: 'August 2025', title: 'Capital One, Dallas', text: 'Joined as a software engineer, working on backend services and cloud infrastructure for auto finance. Back home in Dallas.' },
+  { when: 'February 2026', title: 'AWS Certified', text: 'Earned the Solutions Architect Associate certification to go deeper on the cloud side of the job.' },
 ];
 ---
 <!doctype html>
@@ -33,283 +26,226 @@ const stack = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Desheng Liu · Software Engineer</title>
-  <meta name="description" content="Desheng Liu is a software engineer in Dallas building reliable systems in financial services." />
+  <title>Desheng Liu</title>
+  <meta name="description" content="Desheng Liu is a software engineer in Dallas, Texas. This is a little about who I am, what I do and where I'm coming from." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style is:global>
     :root {
-      --bg: #000; --tile: #161617; --tile2: #1d1d1f; --text: #f5f5f7; --muted: #86868b; --line: rgba(255,255,255,.1);
-      --blue: #2997ff; --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
-      --ease: cubic-bezier(.28,.11,.32,1);
+      --bg: #0c0c0d; --panel: #141415; --text: #f1eee8; --muted: #8e8a83; --dim: #5d5a55; --line: rgba(241,238,232,.12);
+      --sand: #e6d5b0;
+      --sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; --serif: 'Instrument Serif', Georgia, serif;
+      --ease: cubic-bezier(.2,.8,.2,1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.4; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    ::selection { background: var(--blue); color: #fff; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    section { padding: 140px 0; }
-    .eyebrow { font-size: 1.1rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
-    .grad { background: linear-gradient(180deg, #fff 30%, #7d7d85 130%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .grad-b { background: linear-gradient(90deg, #2997ff, #a56bff 55%, #ff6bb0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    h2 { font-size: clamp(2.4rem, 6.4vw, 5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.04; }
-    .center { text-align: center; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    ::selection { background: var(--sand); color: #111; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    @media (max-width: 700px) { .wrap { padding: 0 22px; } }
+    em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--sand); letter-spacing: -.01em; }
 
     /* nav */
-    nav { position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 50; background: rgba(22,22,23,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
-    nav .in { max-width: 980px; height: 100%; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: .75rem; }
-    nav a { color: rgba(245,245,247,.8); transition: color .3s; }
-    nav a:hover { color: #fff; }
-    nav .mark { font-weight: 600; font-size: .9rem; color: #fff; }
-    nav .ls { display: flex; gap: 32px; }
-    @media (max-width: 640px) { nav .ls a:nth-child(-n+2) { display: none; } nav .ls { gap: 20px; } }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+    nav.solid { background: rgba(12,12,13,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
+    nav .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
+    .nl { display: flex; align-items: center; gap: 36px; font-size: .95rem; color: var(--muted); }
+    .nl a:hover { color: var(--text); }
+    .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; font-size: .95rem; font-weight: 500; border: 1px solid var(--text); transition: .35s var(--ease); background: transparent; color: var(--text); }
+    .pill:hover { background: var(--text); color: #0c0c0d; }
+    .pill.solid { background: var(--text); color: #0c0c0d; }
+    .pill.solid:hover { background: var(--sand); border-color: var(--sand); }
+    .pill .ar { transition: transform .35s var(--ease); display: inline-block; }
+    .pill:hover .ar { transform: translateX(4px); }
+    @media (max-width: 760px) { .nl a:not(.pill) { display: none; } }
 
     /* hero */
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden; }
-    .orb { position: absolute; width: 900px; height: 900px; left: 50%; top: 40%; transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none;
-      background: conic-gradient(from 0deg, rgba(41,151,255,.45), rgba(165,107,255,.4), rgba(255,107,176,.3), rgba(41,151,255,.45)); filter: blur(120px); opacity: .5; animation: orb 24s linear infinite; }
-    @keyframes orb { to { transform: translate(-50%,-50%) rotate(360deg); } }
-    .hero > *:not(.orb) { position: relative; z-index: 1; }
-    .hero .tag { font-size: 1.3rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; opacity: 0; animation: up 1.2s var(--ease) .1s forwards; }
-    .hero h1 { padding: 0 .04em .12em; font-size: clamp(3.6rem, 13vw, 10.5rem); font-weight: 700; letter-spacing: -.065em; line-height: .95; opacity: 0; animation: up 1.4s var(--ease) .25s forwards; }
-    .hero .sub { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 500; color: #d2d2d7; max-width: 640px; margin: 26px auto 34px; letter-spacing: -.02em; opacity: 0; animation: up 1.4s var(--ease) .45s forwards; }
-    .links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: up 1.4s var(--ease) .65s forwards; }
-    @keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-    .lnk { color: var(--blue); font-size: 1.3rem; display: inline-flex; gap: 6px; align-items: center; }
-    .lnk:hover { text-decoration: underline; }
-    .pill { background: var(--blue); color: #fff; padding: 12px 24px; border-radius: 980px; font-size: 1.05rem; transition: background .3s; display: inline-block; }
-    .pill:hover { background: #0077ed; }
-    .pill.ghost { background: transparent; border: 1px solid var(--blue); color: var(--blue); }
-    .pill.ghost:hover { background: rgba(41,151,255,.1); }
-    .cue { position: absolute; bottom: 32px; left: 50%; width: 22px; height: 36px; border: 2px solid rgba(255,255,255,.3); border-radius: 12px; transform: translateX(-50%); z-index: 1; }
-    .cue::after { content: ''; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }
-    @keyframes cue { 0% { opacity: 1; transform: translateY(0) } 100% { opacity: 0; transform: translateY(14px) } }
+    .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 0 72px; position: relative; overflow: hidden; }
+    .glow { position: absolute; width: 1100px; height: 1100px; right: -380px; top: -420px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(230,213,176,.20), rgba(230,213,176,.05) 45%, transparent 68%); animation: drift 18s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate(-80px, 60px) scale(1.08); } }
+    .hero .wrap { position: relative; width: 100%; }
+    .where { font-size: 1rem; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    .where::before { content: ''; width: 36px; height: 1px; background: var(--muted); }
+    h1 { font-weight: 300; font-size: clamp(3.4rem, 11vw, 10rem); letter-spacing: -.055em; line-height: .94; max-width: 1100px; }
+    h1 .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+    h1 .ln > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; }
+    h1 .ln:nth-child(2) > span { animation-delay: .12s; }
+    @keyframes rise { to { transform: none; } }
+    .hero-foot { margin-top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; opacity: 0; animation: fade 1.4s var(--ease) .7s forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    .hero-foot p { max-width: 460px; font-size: 1.2rem; color: var(--muted); }
+    .hero-foot p b { color: var(--text); font-weight: 400; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    /* statement: words light up on scroll */
-    .statement { padding: 180px 0; }
-    .statement p { font-size: clamp(1.9rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.12; max-width: 960px; margin: 0 auto; }
-    .statement .w { color: #3a3a3d; transition: color .35s; }
-    .statement .w.lit { color: #f5f5f7; }
+    /* sections */
+    section.s { padding: 140px 0; border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 1fr 2.4fr; gap: 40px; }
+    @media (max-width: 860px) { .row { grid-template-columns: 1fr; gap: 28px; } section.s { padding: 96px 0; } }
+    .lbl { font-size: .95rem; color: var(--muted); display: flex; gap: 14px; }
+    .lbl i { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .big { font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 3.4rem); letter-spacing: -.035em; line-height: 1.12; }
+    .big span { color: var(--muted); }
+    .sm { margin-top: 36px; max-width: 560px; color: var(--muted); font-size: 1.15rem; }
+    .sm + .sm { margin-top: 18px; }
 
-    /* stats bento */
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 72px; }
-    @media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
-    .stat { background: var(--tile); border-radius: 28px; padding: 48px 44px; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; transition: transform .6s var(--ease); }
-    .stat:hover { transform: scale(1.015); }
-    .stat .big { font-size: clamp(3.4rem, 8vw, 6rem); font-weight: 700; letter-spacing: -.055em; line-height: 1; }
-    .stat .sm { font-size: 1.3rem; font-weight: 600; margin-top: 14px; }
-    .stat .nt { color: var(--muted); font-size: 1.05rem; margin-top: 6px; max-width: 360px; }
-    .stat::after { content: ''; position: absolute; width: 360px; height: 360px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(41,151,255,.22), transparent 70%); }
-    .stat:nth-child(2)::after { background: radial-gradient(circle, rgba(165,107,255,.24), transparent 70%); }
-    .stat:nth-child(3)::after { background: radial-gradient(circle, rgba(255,107,176,.2), transparent 70%); }
-    .stat:nth-child(4)::after { background: radial-gradient(circle, rgba(48,209,88,.18), transparent 70%); }
+    /* what i do */
+    .tools { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tools span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-size: .95rem; color: var(--muted); transition: .3s; }
+    .tools span:hover { color: var(--text); border-color: var(--text); }
 
-    /* work bento */
-    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 72px; }
-    .tile { background: var(--tile); border-radius: 28px; padding: 44px; display: flex; flex-direction: column; min-height: 420px; position: relative; overflow: hidden; transition: transform .6s var(--ease); }
-    .tile:hover { transform: scale(1.015); }
-    .tile { grid-column: span 3; }
-    @media (max-width: 860px) { .bento { grid-template-columns: 1fr; } .tile { grid-column: span 1; min-height: 380px; } }
-    .tile .tg { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-    .tile h3 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; margin: 12px 0 14px; }
-    .tile p { color: var(--muted); font-size: 1.05rem; max-width: 460px; }
-    .tile .nm { color: var(--text); font-weight: 600; margin-top: 20px; font-size: 1rem; }
-    .chips { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .chips span { font-size: .8rem; background: rgba(255,255,255,.08); padding: 6px 12px; border-radius: 980px; color: #d2d2d7; }
-    .tile .glow { position: absolute; inset: auto -20% -50% -20%; height: 70%; background: radial-gradient(ellipse at center, var(--g, rgba(41,151,255,.3)), transparent 65%); pointer-events: none; transition: opacity .6s; opacity: .7; }
-    .tile:hover .glow { opacity: 1; }
-    .tile > *:not(.glow) { position: relative; z-index: 1; }
+    /* interests */
+    .list { border-top: 1px solid var(--line); margin-top: 8px; }
+    .it { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; padding: 38px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: padding .5s var(--ease); }
+    .it h3 { font-weight: 300; font-size: clamp(2.2rem, 5.6vw, 4.6rem); letter-spacing: -.045em; line-height: 1; color: var(--muted); transition: color .4s, transform .5s var(--ease); }
+    .it p { color: var(--muted); font-size: 1.1rem; max-width: 440px; transition: color .4s; }
+    .it:hover h3 { color: var(--text); transform: translateX(14px); }
+    .it:hover p { color: var(--text); }
+    @media (max-width: 760px) { .it { grid-template-columns: 1fr; padding: 30px 0; } .it:hover h3 { transform: none; } }
 
-    /* experience carousel */
-    .rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 72px max(24px, calc((100vw - 1080px) / 2 + 24px)) 40px; scrollbar-width: none; scroll-padding-left: max(24px, calc((100vw - 1080px) / 2 + 24px)); }
-    .rail::-webkit-scrollbar { display: none; }
-    .job { flex: 0 0 min(380px, 82vw); scroll-snap-align: start; min-width: 0; background: var(--tile); border-radius: 28px; padding: 40px 36px; min-height: 420px; display: flex; flex-direction: column; transition: background .4s; }
-    .job:hover { background: var(--tile2); }
-    .job .wh { font-size: .85rem; font-weight: 600; color: var(--blue); }
-    .job h3 { font-size: 2rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin: 12px 0 8px; }
-    .job .rl { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
-    .job p { font-size: 1.15rem; font-weight: 500; letter-spacing: -.02em; color: #d2d2d7; margin-top: auto; }
-    .ctl { display: flex; justify-content: flex-end; gap: 12px; padding: 0 24px; max-width: 1080px; margin: 0 auto; }
-    .ctl button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 1.1rem; cursor: pointer; transition: background .3s; }
-    .ctl button:hover { background: rgba(255,255,255,.22); }
-
-    /* education + stack */
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 72px; }
-    @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-    .panel { background: var(--tile); border-radius: 28px; padding: 44px; }
-    .panel h3 { font-size: 1.9rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 8px; }
-    .panel p { color: var(--muted); font-size: 1.05rem; }
-    .stk { display: grid; gap: 22px; margin-top: 8px; }
-    .stk div { border-top: 1px solid var(--line); padding-top: 16px; }
-    .stk b { display: block; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
-    .stk span { font-size: 1.05rem; }
+    /* journey */
+    .jr { display: grid; grid-template-columns: 200px 1fr; gap: 24px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+    .jr:last-child { border-bottom: 1px solid var(--line); }
+    .jr .w { color: var(--muted); font-size: 1rem; padding-top: 6px; }
+    .jr h3 { font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
+    .jr p { color: var(--muted); max-width: 560px; font-size: 1.1rem; }
+    @media (max-width: 700px) { .jr { grid-template-columns: 1fr; gap: 8px; } }
 
     /* contact */
-    .contact { text-align: center; padding: 160px 0 120px; position: relative; overflow: hidden; }
-    .contact::before { content: ''; position: absolute; width: 800px; height: 500px; left: 50%; bottom: -260px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(41,151,255,.35), transparent 70%); filter: blur(40px); pointer-events: none; }
-    .contact > .wrap { position: relative; }
-    .contact h2 { margin-bottom: 20px; }
-    .contact .sub { color: var(--muted); font-size: 1.4rem; max-width: 560px; margin: 0 auto 40px; }
-    .mail { display: inline-block; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: -.02em; margin-bottom: 36px; border: 0; background: none; color: #fff; cursor: pointer; font-family: inherit; }
-    .mail small { display: block; color: var(--muted); font-weight: 400; font-size: .9rem; margin-top: 4px; transition: color .3s; }
-    .mail:hover small { color: var(--blue); }
-    .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: .75rem; color: var(--muted); }
-    footer .wrap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .contact { padding: 160px 0 120px; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+    .contact .glow { right: auto; left: -400px; top: auto; bottom: -700px; }
+    .contact h2 { font-weight: 300; font-size: clamp(3rem, 10vw, 9rem); letter-spacing: -.055em; line-height: .96; margin-bottom: 56px; }
+    .mail { display: inline-block; font-size: clamp(1.3rem, 3.2vw, 2.2rem); letter-spacing: -.03em; border: 0; background: none; border-bottom: 1px solid var(--muted); padding-bottom: 6px; margin-bottom: 40px; transition: .3s; text-align: left; }
+    .mail:hover { border-color: var(--sand); color: var(--sand); }
+    .mail small { display: block; font-size: .85rem; color: var(--dim); letter-spacing: 0; margin-top: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--dim); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-    .toast { position: fixed; left: 50%; bottom: 36px; transform: translate(-50%, 20px); background: rgba(245,245,247,.95); color: #000; font-size: .9rem; font-weight: 500; padding: 12px 22px; border-radius: 980px; opacity: 0; pointer-events: none; transition: .4s var(--ease); z-index: 300; }
+    .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 16px); background: var(--text); color: #0c0c0d; font-size: .9rem; font-weight: 500; padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .4s var(--ease); z-index: 100; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .rv { opacity: 0; transform: translateY(48px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+    .rv { opacity: 0; transform: translateY(36px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .hero .tag, .hero h1, .hero .sub, .links { opacity: 1; }
+      h1 .ln > span { transform: none; }
+      .hero-foot { opacity: 1; }
       .rv { opacity: 1; transform: none; }
-      .statement .w { color: #f5f5f7; }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="in">
-      <a class="mark" href="#top">Desheng Liu</a>
-      <div class="ls"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <nav id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">Desheng Liu</a>
+      <div class="nl">
+        <a href="#about">About</a><a href="#outside">Outside work</a><a href="#journey">Journey</a>
+        <a class="pill" href="#contact">Contact <span class="ar">→</span></a>
+      </div>
     </div>
   </nav>
 
   <main id="top">
     <header class="hero">
-      <div class="orb" aria-hidden="true"></div>
-      <p class="tag">Software Engineer · Dallas, TX</p>
-      <h1 class="grad">Desheng Liu.</h1>
-      <p class="sub">Reliable systems for the places where reliability matters most.</p>
-      <div class="links">
-        <a class="lnk" href="#work">See my work ›</a>
-        <a class="lnk" href="https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkKV/view" target="_blank" rel="noreferrer">View resume ↗</a>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="where">Dallas, Texas</p>
+        <h1 aria-label="Hi, I'm Desheng.">
+          <span class="ln" aria-hidden="true"><span>Hi, I'm</span></span>
+          <span class="ln" aria-hidden="true"><span><em>Desheng</em>.</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p>I'm a software engineer who loves building things, a good competition, and learning how things work. <b>This is a little about me.</b></p>
+          <div class="btns">
+            <a class="pill solid" href="#journey">My story <span class="ar">↓</span></a>
+            <a class="pill" href="#contact">Say hello <span class="ar">→</span></a>
+          </div>
+        </div>
       </div>
-      <div class="cue" aria-hidden="true"></div>
     </header>
 
-    <section class="statement" id="about" style="padding-bottom:60px">
-      <div class="wrap">
-        <p id="stmt" aria-label={statement}>{statement.split(' ').map((w) => <span class="w" aria-hidden="true">{w} </span>)}</p>
+    <section class="s" id="about">
+      <div class="wrap row">
+        <div class="lbl rv"><i>01</i>About</div>
+        <div>
+          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and a Dallas kid at heart. <span>I like to build things that work, and I like the people and the games that make me better at it.</span></p>
+          <p class="sm rv">My day job is backend services and cloud infrastructure. My free time is basketball, soccer and video games, usually one of the three. I try to learn something every week and I'm happiest when I'm building alongside people who care about doing it well.</p>
+        </div>
       </div>
     </section>
 
-    <section id="work">
-      <div class="wrap">
-        <div class="center rv">
-          <p class="eyebrow">Selected work</p>
-          <h2 class="grad">Built to ship.<br />Built to last.</h2>
+    <section class="s" id="work">
+      <div class="wrap row">
+        <div class="lbl rv"><i>02</i>What I do</div>
+        <div>
+          <p class="big rv">I design and build the services <span>that sit quietly behind the things people use every day.</span></p>
+          <p class="sm rv">At Capital One I work on backend systems and the AWS infrastructure they run on, in Java and Spring. I enjoy the unglamorous parts that make software dependable: clear interfaces, good tests, and thoughtful on-call habits. Outside work I build side projects, like MockHelp, an AI tool for practicing interviews.</p>
+          <div class="tools rv"><span>Java</span><span>Spring</span><span>AWS</span><span>Python</span><span>React</span><span>PostgreSQL</span><span>Claude Code</span></div>
         </div>
-        <div class="bento">
-          {projects.map((p, i) => (
-            <article class={`tile ${p.size} rv`} style={`--g:${['rgba(41,151,255,.35)', 'rgba(165,107,255,.35)', 'rgba(255,107,176,.3)', 'rgba(48,209,88,.28)'][i]}`}>
-              <div class="glow"></div>
-              <span class="tg">{p.tag}</span>
-              <h3>{p.line}</h3>
-              <p>{p.blurb}</p>
-              <div class="nm">{p.name}</div>
-              <div class="chips">{p.stack.map((s) => <span>{s}</span>)}</div>
-            </article>
+      </div>
+    </section>
+
+    <section class="s" id="outside">
+      <div class="wrap">
+        <div class="row" style="margin-bottom:56px">
+          <div class="lbl rv"><i>03</i>Outside of work</div>
+          <p class="big rv">When I'm not coding, <span>I'm playing. Basketball, soccer or video games, one of the three.</span></p>
+        </div>
+        <div class="list rv">
+          {interests.map((i) => (
+            <div class="it"><h3>{i.name}</h3><p>{i.line}</p></div>
           ))}
         </div>
       </div>
     </section>
 
-    <section id="experience" style="padding-bottom:60px">
+    <section class="s" id="journey">
       <div class="wrap">
-        <div class="center rv">
-          <p class="eyebrow">Experience</p>
-          <h2 class="grad">Where I've worked.</h2>
+        <div class="row" style="margin-bottom:56px">
+          <div class="lbl rv"><i>04</i>Journey</div>
+          <p class="big rv">How I got here, <span>one step at a time.</span></p>
         </div>
-      </div>
-      <div class="rail rv" id="rail">
-        {roles.map((r) => (
-          <article class="job">
-            <span class="wh">{r.when}</span>
-            <h3>{r.co}</h3>
-            <div class="rl">{r.role}</div>
-            <p>{r.pts}</p>
-          </article>
-        ))}
-      </div>
-      <div class="ctl"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
-    </section>
-
-    <section style="padding-top:60px">
-      <div class="wrap">
-        <div class="two">
-          <div class="panel rv">
-            <p class="eyebrow">Education</p>
-            <h3>The University of Texas at Austin</h3>
-            <p>B.S. in Electrical &amp; Computer Engineering, May 2025. GPA 3.8 / 4.0.</p>
-            <p style="margin-top:18px"><strong style="color:#f5f5f7;font-weight:600">AWS Certified Solutions Architect – Associate</strong><br />Earned February 2026.</p>
-            <p style="margin-top:18px">Beyond class: SEEK mentor, orchestra concertmaster, intramural basketball.</p>
-          </div>
-          <div class="panel rv">
-            <p class="eyebrow">Toolbox</p>
-            <div class="stk">
-              {stack.map(([h, t]) => (<div><b>{h}</b><span>{t}</span></div>))}
-            </div>
-          </div>
+        <div>
+          {journey.map((j) => (
+            <div class="jr rv"><div class="w">{j.when}</div><div><h3>{j.title}</h3><p>{j.text}</p></div></div>
+          ))}
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
+      <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <h2 class="grad rv">Let's talk.</h2>
-        <p class="sub rv">Hiring, collaborating, or just comparing notes on systems and hoops. I'd love to hear from you.</p>
-        <div class="rv">
-          <button class="mail" id="copy-mail">{links.email}<small>Click to copy</small></button>
-        </div>
-        <div class="ctas rv">
-          <a class="pill" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="pill ghost" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a class="pill ghost" href="https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkKV/view" target="_blank" rel="noreferrer">Resume</a>
+        <h2 class="rv">Let's <em>talk</em>.</h2>
+        <button class="mail rv" id="copy-mail">{links.email}<small>Click to copy</small></button>
+        <div class="btns rv">
+          <a class="pill" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <span class="ar">↗</span></a>
+          <a class="pill" href={links.github} target="_blank" rel="noreferrer">GitHub <span class="ar">↗</span></a>
+          <a class="pill" href={resume} target="_blank" rel="noreferrer">Resume <span class="ar">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap"><span>© {new Date().getFullYear()} Desheng Liu. All rights reserved.</span><span>Dallas, Texas</span></div></footer>
+  <footer><div class="wrap"><span>© {new Date().getFullYear()} Desheng Liu</span><span>Dallas, Texas</span></div></footer>
   <div class="toast" id="toast" role="status"></div>
 
   <script is:inline define:vars={{ email: links.email }}>
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('solid', scrollY > 40); }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-    // reveal on scroll
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.rv').forEach(function (el, i) { io.observe(el); });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 
-    // statement words light up with scroll
-    var words = document.querySelectorAll('#stmt .w');
-    var stmt = document.getElementById('stmt');
-    function lit() {
-      var r = stmt.getBoundingClientRect(), vh = innerHeight;
-      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
-      p = Math.min(Math.max(p, 0), 1);
-      var n = Math.round(p * words.length);
-      words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
-    }
-    addEventListener('scroll', lit, { passive: true }); addEventListener('resize', lit); lit();
-
-    // carousel buttons
-    var rail = document.getElementById('rail');
-    function step(d) { rail.scrollBy({ left: d * 400, behavior: reduce ? 'auto' : 'smooth' }); }
-    document.getElementById('prev').addEventListener('click', function () { step(-1); });
-    document.getElementById('next').addEventListener('click', function () { step(1); });
-    rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-
-    // copy email
     var toast = document.getElementById('toast'), tt;
-    function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2000); }
+    function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2000); }
     document.getElementById('copy-mail').addEventListener('click', function () {
       try { navigator.clipboard.writeText(email).then(function () { say('Email copied'); }, function () { say(email); }); } catch (e) { say(email); }
     });
