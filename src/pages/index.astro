@@ -10,7 +10,7 @@ const resume = 'https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkK
 
 const journey = [
   { when: 'Class of 2025', title: 'The University of Texas at Austin', text: 'Studied Electrical & Computer Engineering with a certificate in Data Sciences. Outside class I mentored kids through SEEK and served as concertmaster of the university orchestra.' },
-  { when: 'Summers 2023 – 2024', title: 'Internships', text: 'Built real software for real users at JPMorgan Chase in Houston and Austin, and at Southwest Airlines in Dallas. This is where I learned what it takes to ship.' },
+  { when: '2023 – 2024', title: 'Internships', text: 'Built real software for real users at JPMorgan Chase in Houston and Austin, and at Southwest Airlines in Dallas. This is where I learned what it takes to ship.' },
   { when: 'August 2025', title: 'Capital One, Dallas', text: 'Joined as a software engineer, working on backend services and cloud infrastructure for auto finance.' },
   { when: 'February 2026', title: 'AWS Certified', text: 'Earned the Solutions Architect Associate certification to go deeper on the cloud side of the job.' },
 ];
@@ -20,8 +20,20 @@ const journey = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Desheng Liu</title>
-  <meta name="description" content="Desheng Liu is a software engineer in Dallas, Texas. This is a little about who I am, what I do and where I'm coming from." />
+  <title>Desheng Liu · Software Engineer</title>
+  <meta name="description" content="Desheng Liu is a software engineer at Capital One in Dallas, Texas. A little about who I am, what I do and how I got here." />
+  <meta name="theme-color" content="#f3f0e9" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Desheng Liu · Software Engineer" />
+  <meta property="og:description" content="Software engineer in Dallas, Texas. A little about who I am, what I do and how I got here." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a5603a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f3f0e9' font-family='Georgia,serif' font-style='italic'%3ED%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: 'Desheng Liu', jobTitle: 'Software Engineer',
+    worksFor: { '@type': 'Organization', name: 'Capital One' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'The University of Texas at Austin' },
+    homeLocation: { '@type': 'Place', name: 'Dallas, Texas' }, sameAs: [links.github, links.linkedin],
+  })} />
+  <noscript><style>.rv { opacity: 1 !important; transform: none !important; } h1 .ln > span { transform: none !important; animation: none !important; } .hero-foot { opacity: 1 !important; animation: none !important; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -43,6 +55,11 @@ const journey = [
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
     @media (max-width: 700px) { .wrap { padding: 0 22px; } }
     em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--sand); letter-spacing: -.01em; }
+
+    .skip { position: absolute; left: 12px; top: -64px; z-index: 200; background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .95rem; transition: top .2s; }
+    .skip:focus { top: 12px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; border-radius: 6px; }
+    .pill:focus-visible { border-radius: 999px; }
 
     /* nav */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
@@ -135,8 +152,8 @@ const journey = [
     .contact h2 { font-weight: 300; font-size: clamp(3rem, 10vw, 9rem); letter-spacing: -.055em; line-height: .96; margin-bottom: 56px; }
     .mail { display: inline-block; font-size: clamp(1.3rem, 3.2vw, 2.2rem); letter-spacing: -.03em; border: 0; background: none; border-bottom: 1px solid var(--muted); padding-bottom: 6px; margin-bottom: 40px; transition: .3s; text-align: left; }
     .mail:hover { border-color: var(--sand); color: var(--sand); }
-    .mail small { display: block; font-size: .85rem; color: var(--dim); letter-spacing: 0; margin-top: 8px; }
-    footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--dim); font-size: .9rem; }
+    .mail small { display: block; font-size: .85rem; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: .9rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
     .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 16px); background: var(--text); color: var(--bg); font-size: .9rem; font-weight: 500; padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .4s var(--ease); z-index: 100; }
@@ -153,6 +170,7 @@ const journey = [
   </style>
 </head>
 <body>
+  <a class="skip" href="#about">Skip to content</a>
   <nav id="nav">
     <div class="wrap">
       <a class="brand" href="#top">Desheng Liu</a>
@@ -174,7 +192,7 @@ const journey = [
           <span class="ln" aria-hidden="true"><span><em>Desheng</em>.</span></span>
         </h1>
         <div class="hero-foot">
-          <p>I'm a software engineer who loves building things, a good competition, and learning how things work. <b>This is a little about me.</b></p>
+          <p>I'm a software engineer who loves building things, a good competition, and learning how things work. <b>Currently at Capital One.</b></p>
           <div class="btns">
             <a class="pill solid" href="#journey">My story <span class="ar">↓</span></a>
             <a class="pill" href="#contact">Say hello <span class="ar">→</span></a>
@@ -248,6 +266,7 @@ const journey = [
         <h2 class="rv">Let's <em>talk</em>.</h2>
         <button class="mail rv" id="copy-mail">{links.email}<small>Click to copy</small></button>
         <div class="btns rv">
+          <a class="pill solid" href={`mailto:${links.email}`}>Email me <span class="ar">→</span></a>
           <a class="pill" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <span class="ar">↗</span></a>
           <a class="pill" href={links.github} target="_blank" rel="noreferrer">GitHub <span class="ar">↗</span></a>
           <a class="pill" href={resume} target="_blank" rel="noreferrer">Resume <span class="ar">↗</span></a>
