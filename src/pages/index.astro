@@ -29,6 +29,8 @@ const journey = [
     :root {
       --bg: #f3f0e9; --panel: #eae6dd; --text: #1b1a18; --muted: #6c675f; --dim: #a29c92; --line: rgba(27,26,24,.14);
       --sand: #a5603a;
+      --coral: #e9694f; --sun: #f2b632; --sage: #5fae7a; --sky: #6fb0d3; --rose: #ec9ab0; --lilac: #a597dc;
+      --t-sun: #f8e8bd; --t-sky: #d8ebf3; --t-sage: #dcebdc; --t-rose: #f7dde2; --t-lilac: #e5e0f5; --t-coral: #f9ddd3;
       --sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; --serif: 'Instrument Serif', Georgia, serif;
       --ease: cubic-bezier(.2,.8,.2,1);
     }
@@ -60,7 +62,7 @@ const journey = [
     /* hero */
     .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 140px 0 72px; position: relative; overflow: hidden; }
     .glow { position: absolute; width: 1100px; height: 1100px; right: -380px; top: -420px; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(214,170,120,.35), rgba(214,170,120,.10) 45%, transparent 68%); animation: drift 18s ease-in-out infinite alternate; }
+      background: radial-gradient(circle at 35% 35%, rgba(242,182,50,.55), transparent 48%), radial-gradient(circle at 68% 42%, rgba(233,105,79,.40), transparent 52%), radial-gradient(circle at 48% 72%, rgba(111,176,211,.42), transparent 52%); filter: blur(24px); animation: drift 18s ease-in-out infinite alternate; }
     @keyframes drift { to { transform: translate(-80px, 60px) scale(1.08); } }
     .hero .wrap { position: relative; width: 100%; }
     .where { font-size: 1rem; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
@@ -76,12 +78,22 @@ const journey = [
     .hero-foot p b { color: var(--text); font-weight: 400; }
     .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; animation: bob 9s ease-in-out infinite alternate; opacity: .85; }
+    .b1 { width: 150px; height: 150px; background: var(--sun); right: 17%; top: 22%; }
+    .b2 { width: 96px; height: 96px; background: var(--sky); right: 8%; top: 46%; animation-delay: -3s; }
+    .b3 { width: 70px; height: 70px; background: var(--rose); right: 27%; top: 52%; animation-delay: -6s; }
+    .b4 { width: 44px; height: 44px; background: var(--lilac); right: 36%; top: 30%; animation-delay: -2s; }
+    @keyframes bob { to { transform: translate(18px, -26px); } }
+    @media (max-width: 760px) { .b1 { width: 90px; height: 90px; } .b2, .b3, .b4 { display: none; } }
+
     /* sections */
-    section.s { padding: 140px 0; border-top: 1px solid var(--line); }
+    .tint-sun { background: var(--t-sun); } .tint-sky { background: var(--t-sky); } .tint-sage { background: var(--t-sage); } .tint-lilac { background: var(--t-lilac); } .tint-coral { background: var(--t-coral); } .tint-rose { background: var(--t-rose); }
+    .c-sun { --c: #b07808; --tint: var(--t-sun); } .c-sky { --c: #2f7ea6; } .c-sage { --c: #3f8a5a; } .c-lilac { --c: #6a58bf; } .c-coral { --c: #cc4b32; }
+    section.s { padding: 140px 0; border-top: 1px solid var(--line); transition: background .6s; }
     .row { display: grid; grid-template-columns: 1fr 2.4fr; gap: 40px; }
     @media (max-width: 860px) { .row { grid-template-columns: 1fr; gap: 28px; } section.s { padding: 96px 0; } }
     .lbl { font-size: .95rem; color: var(--muted); display: flex; gap: 14px; }
-    .lbl i { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .lbl i { font-style: normal; color: var(--c, var(--dim)); font-weight: 600; font-variant-numeric: tabular-nums; }
     .big { font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 3.4rem); letter-spacing: -.035em; line-height: 1.12; }
     .big span { color: var(--muted); }
     .sm { margin-top: 36px; max-width: 560px; color: var(--muted); font-size: 1.15rem; }
@@ -90,18 +102,35 @@ const journey = [
     /* what i do */
     .tools { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 10px; }
     .tools span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-size: .95rem; color: var(--muted); transition: .3s; }
-    .tools span:hover { color: var(--text); border-color: var(--text); }
+    .tools span:hover { color: var(--text); border-color: var(--text); transform: translateY(-3px); }
+    .tools span { border-color: transparent; color: var(--text); }
+    .tools span:nth-child(7n+1) { background: var(--t-sun); } .tools span:nth-child(7n+2) { background: var(--t-sky); }
+    .tools span:nth-child(7n+3) { background: var(--t-coral); } .tools span:nth-child(7n+4) { background: var(--t-sage); }
+    .tools span:nth-child(7n+5) { background: var(--t-lilac); } .tools span:nth-child(7n+6) { background: var(--t-rose); }
+    .tools span:nth-child(7n+7) { background: var(--t-sun); }
+
+    /* game */
+    .game { margin-top: 64px; background: #fbfaf6; border: 1px solid var(--line); border-radius: 28px; padding: 20px; box-shadow: 0 30px 60px -30px rgba(27,26,24,.25); }
+    .g-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .g-st { border-radius: 16px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+    .g-st:nth-child(1) { background: var(--t-sun); } .g-st:nth-child(2) { background: var(--t-coral); } .g-st:nth-child(3) { background: var(--t-sage); }
+    .g-st span { font-size: .85rem; color: var(--muted); } .g-st b { font-weight: 400; font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    #g-cv { width: 100%; height: auto; aspect-ratio: 2 / 1; display: block; border-radius: 18px; touch-action: manipulation; cursor: pointer; }
+    .g-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+    .g-bar p { color: var(--muted); font-size: 1.02rem; flex: 1 1 260px; min-height: 1.5em; }
+    .g-bar p b { color: var(--text); font-weight: 500; }
+    @media (max-width: 560px) { .g-st { flex-direction: column; gap: 2px; padding: 10px 12px; } .game { padding: 12px; border-radius: 22px; } }
 
     /* journey */
     .jr { display: grid; grid-template-columns: 200px 1fr; gap: 24px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
     .jr:last-child { border-bottom: 1px solid var(--line); }
-    .jr .w { color: var(--muted); font-size: 1rem; padding-top: 6px; }
+    .jr .w { color: var(--text); font-size: .95rem; background: var(--tint, var(--t-sky)); padding: 6px 14px; border-radius: 999px; width: fit-content; height: fit-content; }
     .jr h3 { font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
     .jr p { color: var(--muted); max-width: 560px; font-size: 1.1rem; }
     @media (max-width: 700px) { .jr { grid-template-columns: 1fr; gap: 8px; } }
 
     /* contact */
-    .contact { padding: 160px 0 120px; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+    .contact { padding: 160px 0 120px; border-top: 1px solid var(--line); position: relative; overflow: hidden; background: var(--t-coral); }
     .contact .glow { right: auto; left: -400px; top: auto; bottom: -700px; }
     .contact h2 { font-weight: 300; font-size: clamp(3rem, 10vw, 9rem); letter-spacing: -.055em; line-height: .96; margin-bottom: 56px; }
     .mail { display: inline-block; font-size: clamp(1.3rem, 3.2vw, 2.2rem); letter-spacing: -.03em; border: 0; background: none; border-bottom: 1px solid var(--muted); padding-bottom: 6px; margin-bottom: 40px; transition: .3s; text-align: left; }
@@ -137,6 +166,7 @@ const journey = [
   <main id="top">
     <header class="hero">
       <div class="glow" aria-hidden="true"></div>
+      <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
       <div class="wrap">
         <p class="where">Dallas, Texas</p>
         <h1 aria-label="Hi, I'm Desheng.">
@@ -153,7 +183,7 @@ const journey = [
       </div>
     </header>
 
-    <section class="s" id="about">
+    <section class="s tint-sun c-sun" id="about">
       <div class="wrap row">
         <div class="lbl rv"><i>01</i>About</div>
         <div>
@@ -163,7 +193,7 @@ const journey = [
       </div>
     </section>
 
-    <section class="s" id="work">
+    <section class="s c-sage" id="work">
       <div class="wrap row">
         <div class="lbl rv"><i>02</i>What I do</div>
         <div>
@@ -174,30 +204,45 @@ const journey = [
       </div>
     </section>
 
-    <section class="s" id="outside">
+    <section class="s tint-sky c-sky" id="outside">
       <div class="wrap">
         <div class="row">
           <div class="lbl rv"><i>03</i>Outside of work</div>
-          <p class="big rv">When I'm not coding, <span>I'm playing. Basketball, soccer or video games, one of the three.</span></p>
+          <div>
+            <p class="big rv">When I'm not coding, <span>I'm playing. Basketball, soccer or video games, one of the three.</span></p>
+            <p class="sm rv">Here's a little of the first one. Hit shoot when the marker is in the green. See how long a streak you can build.</p>
+          </div>
+        </div>
+        <div class="game rv" id="game">
+          <div class="g-top">
+            <div class="g-st"><span>Score</span><b id="g-score">0</b></div>
+            <div class="g-st"><span>Streak</span><b id="g-streak">0</b></div>
+            <div class="g-st"><span>Best streak</span><b id="g-best">0</b></div>
+          </div>
+          <canvas id="g-cv" width="960" height="480" role="img" aria-label="Basketball free throw game. Press the Shoot button or the space bar to take a shot."></canvas>
+          <div class="g-bar">
+            <p id="g-msg" role="status" aria-live="polite">Press <b>Shoot</b>, tap the court or hit space when the marker is in the green.</p>
+            <button class="pill solid" id="g-btn" type="button"><span id="g-btn-t">Shoot</span> <span class="ar">→</span></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="s" id="journey">
+    <section class="s c-lilac" id="journey">
       <div class="wrap">
         <div class="row" style="margin-bottom:56px">
           <div class="lbl rv"><i>04</i>Journey</div>
           <p class="big rv">How I got here, <span>one step at a time.</span></p>
         </div>
         <div>
-          {journey.map((j) => (
-            <div class="jr rv"><div class="w">{j.when}</div><div><h3>{j.title}</h3><p>{j.text}</p></div></div>
+          {journey.map((j, i) => (
+            <div class="jr rv"><div class="w" style={`--tint:var(--t-${["sky","sage","sun","lilac"][i % 4]})`}>{j.when}</div><div><h3>{j.title}</h3><p>{j.text}</p></div></div>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact">
+    <section class="contact c-coral" id="contact">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
         <h2 class="rv">Let's <em>talk</em>.</h2>
@@ -229,6 +274,184 @@ const journey = [
     document.getElementById('copy-mail').addEventListener('click', function () {
       try { navigator.clipboard.writeText(email).then(function () { say('Email copied'); }, function () { say(email); }); } catch (e) { say(email); }
     });
+
+    // ---- free throw minigame ----
+    (function () {
+      var cv = document.getElementById('g-cv');
+      if (!cv) return;
+      var W = 960, H = 480, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr;
+      var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+
+      var elScore = document.getElementById('g-score'), elStreak = document.getElementById('g-streak'), elBest = document.getElementById('g-best');
+      var elMsg = document.getElementById('g-msg'), btn = document.getElementById('g-btn'), btnT = document.getElementById('g-btn-t');
+      var C = { coral: '#e9694f', sun: '#f2b632', sage: '#5fae7a', sky: '#6fb0d3', rose: '#ec9ab0', lilac: '#a597dc', ink: '#1b1a18', orange: '#f2a14a' };
+      var palette = [C.coral, C.sun, C.sage, C.sky, C.rose, C.lilac];
+
+      var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var armed = !reduceMotion;
+      if (!armed) btnT.textContent = 'Start';
+
+      var score = 0, streak = 0, best = 0;
+      try { best = parseInt(localStorage.getItem('desheng-ft-best') || '0', 10) || 0; } catch (e) {}
+      elBest.textContent = best;
+
+      var P0 = { x: 176, y: 318 }, HOOP = { x: 745, y: 196 };
+      var BAR = { x: 240, y: 418, w: 480, h: 24 };
+      var FLOOR_Y = 358;
+      var ball = { x: P0.x, y: P0.y, vx: 0, vy: 0, a: 0 };
+      var phase = 0, m = 0.5, state = 'aim', flight = null, parts = [], resetAt = 0, scored = false;
+      var inView = false, running = false, last = 0;
+
+      function say(html) { elMsg.innerHTML = html; }
+      function updStats() {
+        elScore.textContent = score; elStreak.textContent = streak; elBest.textContent = best;
+      }
+
+      function shoot() {
+        if (!armed) { armed = true; btnT.textContent = 'Shoot'; say('Press <b>Shoot</b> when the marker is in the green.'); start(); return; }
+        if (state !== 'aim') return;
+        var e = m - 0.5, ae = Math.abs(e), sgn = e < 0 ? -1 : 1, kind;
+        if (ae < 0.06) kind = 'swish'; else if (ae < 0.14) kind = 'make'; else if (ae < 0.22) kind = 'rim'; else kind = 'air';
+        var tx = HOOP.x, ty = HOOP.y, peak = 150, dur = 0.85;
+        if (kind === 'make') { tx = HOOP.x + sgn * 16; }
+        else if (kind === 'rim') { tx = HOOP.x + sgn * 34; ty = HOOP.y - 4; }
+        else if (kind === 'air') { if (sgn < 0) { tx = 590; ty = 330; peak = 80; } else { tx = 905; ty = 250; peak = 210; } }
+        flight = { t: 0, dur: dur, sx: ball.x, sy: ball.y, tx: tx, ty: ty, peak: peak, kind: kind, sgn: sgn };
+        state = 'fly'; scored = false;
+        if (reduceMotion) start();
+      }
+
+      function burst(n) {
+        for (var i = 0; i < n; i++) {
+          var a = Math.random() * Math.PI * 2, sp = 120 + Math.random() * 260;
+          parts.push({ x: HOOP.x, y: HOOP.y + 20, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 160, life: 1 + Math.random() * 0.5, c: palette[i % palette.length], s: 6 + Math.random() * 6, r: Math.random() * 6 });
+        }
+      }
+
+      function resolve(kind) {
+        scored = true;
+        if (kind === 'swish') { score += 3; streak += 1; say('<b>Swish!</b> Nothing but net. +3'); burst(40); }
+        else if (kind === 'make') { score += 2; streak += 1; say('<b>Bucket.</b> Off the rim and in. +2'); burst(24); }
+        else if (kind === 'rim') { streak = 0; say('<b>Rattled out.</b> So close. Streak reset.'); }
+        else { streak = 0; say('<b>Airball.</b> Shake it off and go again.'); }
+        if (streak > best) { best = streak; try { localStorage.setItem('desheng-ft-best', String(best)); } catch (e) {} }
+        updStats();
+      }
+
+      function update(dt, now) {
+        if (state === 'aim') {
+          if (armed) {
+            var speed = 0.7 + Math.min(streak, 8) * 0.1;
+            phase += dt * speed;
+            m = Math.abs(((phase % 2) + 2) % 2 - 1);
+          }
+        } else if (state === 'fly') {
+          ball.a += dt * 7;
+          if (flight && flight.t < 1) {
+            flight.t = Math.min(1, flight.t + dt / flight.dur);
+            var t = flight.t;
+            ball.x = flight.sx + (flight.tx - flight.sx) * t;
+            ball.y = flight.sy + (flight.ty - flight.sy) * t - 4 * flight.peak * t * (1 - t);
+            if (t >= 1) {
+              var k = flight.kind, g = flight.sgn;
+              if (k === 'swish') { ball.vx = 0; ball.vy = 120; }
+              else if (k === 'make') { ball.vx = -g * 35; ball.vy = 80; }
+              else if (k === 'rim') { ball.vx = g < 0 ? -170 : -110; ball.vy = -240; }
+              else { ball.vx = (flight.tx - flight.sx) / flight.dur; ball.vy = ((flight.ty - flight.sy) + 4 * flight.peak) / flight.dur; }
+              resolve(k);
+              resetAt = now + 1500;
+            }
+          } else {
+            ball.vy += 1500 * dt;
+            ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+            if (ball.x > 800 && ball.y < 235 && ball.vx > 0) ball.vx = -Math.abs(ball.vx) * 0.5;
+            if (ball.y > FLOOR_Y) { ball.y = FLOOR_Y; ball.vy *= -0.5; ball.vx *= 0.7; if (Math.abs(ball.vy) < 60) ball.vy = 0; }
+            if (now > resetAt) { ball.x = P0.x; ball.y = P0.y; ball.vx = ball.vy = 0; ball.a = 0; flight = null; state = 'aim'; }
+          }
+        }
+        for (var i = parts.length - 1; i >= 0; i--) {
+          var p = parts[i];
+          p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; p.r += dt * 8;
+          if (p.life <= 0) parts.splice(i, 1);
+        }
+      }
+
+      function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+      function drawBall() {
+        ctx.save(); ctx.translate(ball.x, ball.y); ctx.rotate(ball.a);
+        ctx.fillStyle = '#e8742e'; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(22, 0); ctx.moveTo(0, -22); ctx.lineTo(0, 22); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-26, 0, 22, -0.9, 0.9); ctx.stroke(); ctx.beginPath(); ctx.arc(26, 0, 22, Math.PI - 0.9, Math.PI + 0.9); ctx.stroke();
+        ctx.restore();
+      }
+
+      function draw() {
+        var g = ctx.createLinearGradient(0, 0, 0, FLOOR_Y + 12);
+        g.addColorStop(0, '#bcdcec'); g.addColorStop(1, '#f6efdc');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // soft sun
+        ctx.fillStyle = 'rgba(242,182,50,.35)'; ctx.beginPath(); ctx.arc(120, 80, 54, 0, Math.PI * 2); ctx.fill();
+        // floor
+        ctx.fillStyle = '#e8a572'; ctx.fillRect(0, FLOOR_Y + 12, W, H - FLOOR_Y - 12);
+        ctx.fillStyle = 'rgba(27,26,24,.12)'; ctx.fillRect(0, FLOOR_Y + 12, W, 3);
+        // hoop support + backboard
+        ctx.fillStyle = '#c9c4ba'; ctx.fillRect(826, 150, 10, FLOOR_Y - 140);
+        ctx.fillStyle = '#fff'; rr(806, 80, 18, 150, 6); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = C.coral; ctx.lineWidth = 3; ctx.strokeRect(809, 150, 12, 54);
+        ctx.strokeStyle = C.coral; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(784, HOOP.y); ctx.lineTo(806, HOOP.y); ctx.stroke();
+        // rim back half
+        ctx.strokeStyle = C.coral; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(HOOP.x, HOOP.y, 38, 9, 0, Math.PI, Math.PI * 2); ctx.stroke();
+        // player
+        ctx.fillStyle = C.coral; rr(70, 292, 52, 76, 22); ctx.fill();
+        ctx.fillStyle = C.lilac; ctx.beginPath(); ctx.arc(96, 268, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.sun; ctx.fillRect(74, 352, 44, 12);
+        if (state === 'aim') { ctx.strokeStyle = C.coral; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(112, 310); ctx.lineTo(ball.x - 14, ball.y + 4); ctx.stroke(); ctx.lineCap = 'butt'; }
+        // shadow + ball
+        ctx.fillStyle = 'rgba(27,26,24,.14)'; ctx.beginPath(); ctx.ellipse(ball.x, FLOOR_Y + 22, 20, 5, 0, 0, Math.PI * 2); ctx.fill();
+        drawBall();
+        // net + rim front
+        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2;
+        for (var i = 0; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(707 + i * 12.67, HOOP.y + 3); ctx.lineTo(725 + i * 6.67, HOOP.y + 66); ctx.stroke(); }
+        for (var j = 1; j <= 3; j++) { var yy = HOOP.y + j * 17, inset = j * 4; ctx.beginPath(); ctx.moveTo(709 + inset, yy); ctx.lineTo(781 - inset, yy); ctx.stroke(); }
+        ctx.strokeStyle = C.coral; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(HOOP.x, HOOP.y, 38, 9, 0, 0, Math.PI); ctx.stroke();
+        // particles
+        for (var k = 0; k < parts.length; k++) { var p = parts[k]; ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); ctx.restore(); }
+        ctx.globalAlpha = 1;
+        // meter
+        var zones = [[0, 0.28, C.coral], [0.28, 0.36, C.orange], [0.36, 0.44, C.sun], [0.44, 0.56, C.sage], [0.56, 0.64, C.sun], [0.64, 0.72, C.orange], [0.72, 1, C.coral]];
+        ctx.save(); rr(BAR.x, BAR.y, BAR.w, BAR.h, 12); ctx.clip();
+        for (var z = 0; z < zones.length; z++) { ctx.fillStyle = zones[z][2]; ctx.fillRect(BAR.x + zones[z][0] * BAR.w, BAR.y, (zones[z][1] - zones[z][0]) * BAR.w + 1, BAR.h); }
+        ctx.restore();
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 3; rr(BAR.x, BAR.y, BAR.w, BAR.h, 12); ctx.stroke();
+        var mx = BAR.x + m * BAR.w;
+        ctx.fillStyle = C.ink; rr(mx - 4, BAR.y - 8, 8, BAR.h + 16, 4); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(mx, BAR.y + BAR.h / 2, 3, 0, Math.PI * 2); ctx.fill();
+        if (!armed) { ctx.fillStyle = 'rgba(27,26,24,.55)'; rr(330, 196, 300, 56, 28); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '500 22px Inter Tight, Helvetica, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Press Start to play', 480, 232); ctx.textAlign = 'start'; }
+      }
+
+      function frame(ts) {
+        if (!inView) { running = false; return; }
+        var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+        update(dt, ts); draw();
+        requestAnimationFrame(frame);
+      }
+      function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) start(); }, { threshold: 0.2 }).observe(document.getElementById('game'));
+      btn.addEventListener('click', shoot);
+      cv.addEventListener('pointerdown', function (e) { e.preventDefault(); shoot(); });
+      window.addEventListener('keydown', function (e) {
+        if (!inView || (e.code !== 'Space' && e.key !== ' ')) return;
+        var t = e.target && e.target.tagName;
+        if (t === 'BUTTON' || t === 'A' || t === 'INPUT' || t === 'TEXTAREA') return;
+        e.preventDefault(); shoot();
+      });
+      draw();
+      /*TESTHOOK*/
+    })();
   </script>
 </body>
 </html>
