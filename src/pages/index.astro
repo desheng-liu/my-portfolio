@@ -187,7 +187,7 @@ const journey = [
       <div class="wrap row">
         <div class="lbl rv"><i>01</i>About</div>
         <div>
-          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and I grew up in Houston. <span>I like to build things that work, and I like the people and the games that make me better at it.</span></p>
+          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and I grew up in Houston. <span>I like building things that work, and I do my best work alongside people who push me to improve.</span></p>
           <p class="sm rv">By day I work on backend services and cloud infrastructure. I'm happiest when I'm building alongside people who care about doing it well.</p>
         </div>
       </div>
@@ -221,8 +221,8 @@ const journey = [
           </div>
           <canvas id="g-cv" width="960" height="480" role="img" aria-label="Basketball free throw game. Press the Shoot button or the space bar to take a shot."></canvas>
           <div class="g-bar">
-            <p id="g-msg" role="status" aria-live="polite">Press <b>Shoot</b>, tap the court or hit space when the marker is in the green.</p>
-            <button class="pill solid" id="g-btn" type="button"><span id="g-btn-t">Shoot</span> <span class="ar">→</span></button>
+            <p id="g-msg" role="status" aria-live="polite">Press <b>Start</b> to play. Then hit <b>Shoot</b>, tap the court or press space when the marker is in the green.</p>
+            <button class="pill solid" id="g-btn" type="button"><span id="g-btn-t">Start</span> <span class="ar">→</span></button>
           </div>
         </div>
       </div>
@@ -289,8 +289,8 @@ const journey = [
       var palette = [C.coral, C.sun, C.sage, C.sky, C.rose, C.lilac];
 
       var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var armed = !reduceMotion;
-      if (!armed) btnT.textContent = 'Start';
+      var armed = false, lastActive = 0, overlay = 'Press Start to play';
+      var IDLE_MS = 8000;
 
       var score = 0, streak = 0, best = 0;
       try { best = parseInt(localStorage.getItem('desheng-ft-best') || '0', 10) || 0; } catch (e) {}
@@ -309,8 +309,9 @@ const journey = [
       }
 
       function shoot() {
-        if (!armed) { armed = true; btnT.textContent = 'Shoot'; say('Press <b>Shoot</b> when the marker is in the green.'); start(); return; }
+        if (!armed) { armed = true; overlay = ''; lastActive = performance.now(); btnT.textContent = 'Shoot'; say('Press <b>Shoot</b> when the marker is in the green.'); start(); return; }
         if (state !== 'aim') return;
+        lastActive = performance.now();
         var e = m - 0.5, ae = Math.abs(e), sgn = e < 0 ? -1 : 1, kind;
         if (ae < 0.06) kind = 'swish'; else if (ae < 0.14) kind = 'make'; else if (ae < 0.22) kind = 'rim'; else kind = 'air';
         var tx = HOOP.x, ty = HOOP.y, peak = 150, dur = 0.85;
@@ -319,10 +320,11 @@ const journey = [
         else if (kind === 'air') { if (sgn < 0) { tx = 590; ty = 330; peak = 80; } else { tx = 905; ty = 250; peak = 210; } }
         flight = { t: 0, dur: dur, sx: ball.x, sy: ball.y, tx: tx, ty: ty, peak: peak, kind: kind, sgn: sgn };
         state = 'fly'; scored = false;
-        if (reduceMotion) start();
+        start();
       }
 
       function burst(n) {
+        if (reduceMotion) return;
         for (var i = 0; i < n; i++) {
           var a = Math.random() * Math.PI * 2, sp = 120 + Math.random() * 260;
           parts.push({ x: HOOP.x, y: HOOP.y + 20, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 160, life: 1 + Math.random() * 0.5, c: palette[i % palette.length], s: 6 + Math.random() * 6, r: Math.random() * 6 });
@@ -341,6 +343,9 @@ const journey = [
 
       function update(dt, now) {
         if (state === 'aim') {
+          if (armed && now - lastActive > IDLE_MS) {
+            armed = false; overlay = 'Paused'; btnT.textContent = 'Resume'; say('Paused so it stays out of your way. Press <b>Resume</b> to keep playing.');
+          }
           if (armed) {
             var speed = 0.7 + Math.min(streak, 8) * 0.1;
             phase += dt * speed;
@@ -429,13 +434,14 @@ const journey = [
         var mx = BAR.x + m * BAR.w;
         ctx.fillStyle = C.ink; rr(mx - 4, BAR.y - 8, 8, BAR.h + 16, 4); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(mx, BAR.y + BAR.h / 2, 3, 0, Math.PI * 2); ctx.fill();
-        if (!armed) { ctx.fillStyle = 'rgba(27,26,24,.55)'; rr(330, 196, 300, 56, 28); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '500 22px Inter Tight, Helvetica, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Press Start to play', 480, 232); ctx.textAlign = 'start'; }
+        if (!armed && state === 'aim') { ctx.fillStyle = 'rgba(27,26,24,.55)'; rr(330, 196, 300, 56, 28); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '500 22px Inter Tight, Helvetica, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(overlay, 480, 232); ctx.textAlign = 'start'; }
       }
 
       function frame(ts) {
         if (!inView) { running = false; return; }
         var dt = Math.min((ts - last) / 1000, 0.05); last = ts;
         update(dt, ts); draw();
+        if (!armed && state === 'aim') { running = false; return; }
         requestAnimationFrame(frame);
       }
       function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
@@ -444,7 +450,7 @@ const journey = [
       btn.addEventListener('click', shoot);
       cv.addEventListener('pointerdown', function (e) { e.preventDefault(); shoot(); });
       window.addEventListener('keydown', function (e) {
-        if (!inView || (e.code !== 'Space' && e.key !== ' ')) return;
+        if (!inView || !armed || (e.code !== 'Space' && e.key !== ' ')) return;
         var t = e.target && e.target.tagName;
         if (t === 'BUTTON' || t === 'A' || t === 'INPUT' || t === 'TEXTAREA') return;
         e.preventDefault(); shoot();
