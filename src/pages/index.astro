@@ -9,10 +9,10 @@ const links = {
 const resume = 'https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkKV/view';
 
 const journey = [
-  { when: 'Class of 2025', title: 'The University of Texas at Austin', text: 'Studied Electrical & Computer Engineering with a certificate in Data Sciences. Outside class I mentored kids through SEEK and served as concertmaster of the university orchestra.' },
-  { when: '2023 – 2024', title: 'Internships', text: 'Built real software for real users at JPMorgan Chase in Houston and Austin, and at Southwest Airlines in Dallas. This is where I learned what it takes to ship.' },
-  { when: 'August 2025', title: 'Capital One, Dallas', text: 'Joined as a software engineer building software for auto dealerships, and have since moved to a team that creates personalized car loan offers for them.' },
-  { when: 'February 2026', title: 'AWS Certified', text: 'Earned the Solutions Architect Associate certification to go deeper on the cloud side of the job.' },
+  { when: 'Class of 2025', title: 'The University of Texas at Austin', text: 'Electrical and Computer Engineering with a certificate in Data Sciences. Mentored students through SEEK and served as concertmaster of the university orchestra.' },
+  { when: '2023 – 2024', title: 'Internships', text: 'Software engineering internships at JPMorgan Chase (Houston and Austin) and Southwest Airlines (Dallas).' },
+  { when: 'August 2025', title: 'Capital One, Dallas', text: 'Software engineer building software for auto dealerships. Now on a team that generates personalized car loan offers for dealerships.' },
+  { when: 'February 2026', title: 'AWS Certified', text: 'Solutions Architect – Associate certification.' },
 ];
 ---
 <!doctype html>
@@ -21,11 +21,11 @@ const journey = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Desheng Liu · Software Engineer</title>
-  <meta name="description" content="Desheng Liu is a software engineer at Capital One in Dallas, Texas. A little about who I am, what I do and how I got here." />
+  <meta name="description" content="Desheng Liu is a software engineer at Capital One in Dallas, Texas. Background, current work and contact details." />
   <meta name="theme-color" content="#f3f0e9" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Desheng Liu · Software Engineer" />
-  <meta property="og:description" content="Software engineer in Dallas, Texas. A little about who I am, what I do and how I got here." />
+  <meta property="og:description" content="Software engineer in Dallas, Texas. Background, current work and contact details." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a5603a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f3f0e9' font-family='Georgia,serif' font-style='italic'%3ED%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -68,30 +68,36 @@ const journey = [
     .offer .cap { position: relative; height: 1.6em; margin-top: 14px; color: var(--muted); font-size: 1rem; }
     .offer .cap span { position: absolute; inset: 0; opacity: 0; }
     .offer .cap b { font-weight: 500; color: var(--text); }
-    .o-car, .o-card, .o-badge, .o-fill { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-play-state: paused; }
-    .offer.run .o-car, .offer.run .o-card, .offer.run .o-badge, .offer.run .o-fill, .offer.run .cap span { animation-play-state: running; }
-    .o-car { animation-name: oCar; } .o-card { animation-name: oCard; transform-box: fill-box; transform-origin: 20% 100%; }
+    .o-car, .o-card, .o-badge, .o-fill, .o-person, .o-drv, .o-leg, .cap span { animation-duration: 14s; animation-iteration-count: infinite; animation-play-state: paused; animation-timing-function: ease-in-out; }
+    .offer.run .o-car, .offer.run .o-card, .offer.run .o-badge, .offer.run .o-fill, .offer.run .o-person, .offer.run .o-drv, .offer.run .o-leg, .offer.run .cap span { animation-play-state: running; }
+    .o-car { animation-name: oCar; }
+    .o-card { animation-name: oCard; transform-box: fill-box; transform-origin: 20% 100%; }
     .o-badge { animation-name: oBadge; transform-box: fill-box; transform-origin: center; }
     .o-fill { transform-box: fill-box; transform-origin: left center; }
     .o-fill.f1 { animation-name: oF1; } .o-fill.f2 { animation-name: oF2; } .o-fill.f3 { animation-name: oF3; }
-    .o-bob { animation: oBob .5s ease-in-out infinite alternate; animation-play-state: paused; }
-    .offer.run .o-bob { animation-play-state: running; }
-    .cap span { animation: oCap 12s infinite; animation-play-state: paused; }
+    .o-person { animation-name: oPerson; animation-timing-function: linear; }
+    .o-drv { animation-name: oDrv; }
+    .o-leg { animation: oLeg .6s ease-in-out infinite alternate; animation-play-state: paused; transform-box: fill-box; transform-origin: 50% 0; }
+    .o-leg.l2 { animation-direction: alternate-reverse; }
+    .offer.run .o-leg { animation-play-state: running; }
+    .cap span { animation-name: oCap1; animation-timing-function: linear; }
     .cap span:nth-child(2) { animation-name: oCap2; } .cap span:nth-child(3) { animation-name: oCap3; } .cap span:nth-child(4) { animation-name: oCap4; }
-    @keyframes oCar { 0% { transform: translateX(-170px); } 24%, 62% { transform: translateX(250px); } 92%, 100% { transform: translateX(780px); } }
-    @keyframes oCard { 0%, 26% { opacity: 0; transform: scale(.85); } 32%, 62% { opacity: 1; transform: scale(1); } 68%, 100% { opacity: 0; transform: scale(.95); } }
-    @keyframes oBadge { 0%, 50% { opacity: 0; transform: scale(.6); } 55%, 62% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1); } }
-    @keyframes oF1 { 0%, 33% { transform: scaleX(0); } 38%, 100% { transform: scaleX(1); } }
-    @keyframes oF2 { 0%, 38% { transform: scaleX(0); } 43%, 100% { transform: scaleX(1); } }
-    @keyframes oF3 { 0%, 43% { transform: scaleX(0); } 49%, 100% { transform: scaleX(1); } }
-    @keyframes oBob { to { transform: translateY(-2px); } }
-    @keyframes oCap { 0%, 2% { opacity: 0; } 5%, 21% { opacity: 1; } 24%, 100% { opacity: 0; } }
-    @keyframes oCap2 { 0%, 25% { opacity: 0; } 29%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes oCap3 { 0%, 50% { opacity: 0; } 53%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
-    @keyframes oCap4 { 0%, 65% { opacity: 0; } 69%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes oCar { 0%, 72% { transform: translateX(250px); } 98%, 100% { transform: translateX(790px); } }
+    @keyframes oPerson { 0% { transform: translateX(-60px); opacity: 1; } 18% { transform: translateX(79px); opacity: 1; } 19%, 55% { transform: translateX(79px); opacity: 0; } 56% { transform: translateX(79px); opacity: 1; } 71% { transform: translateX(300px); opacity: 1; } 72%, 100% { transform: translateX(300px); opacity: 0; } }
+    @keyframes oDrv { 0%, 71% { opacity: 0; } 72%, 100% { opacity: 1; } }
+    @keyframes oLeg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+    @keyframes oCard { 0%, 21% { opacity: 0; transform: scale(.85); } 27%, 57% { opacity: 1; transform: scale(1); } 62%, 100% { opacity: 0; transform: scale(.95); } }
+    @keyframes oBadge { 0%, 45% { opacity: 0; transform: scale(.6); } 50%, 57% { opacity: 1; transform: scale(1); } 61%, 100% { opacity: 0; transform: scale(1); } }
+    @keyframes oF1 { 0%, 27% { transform: scaleX(0); } 33%, 100% { transform: scaleX(1); } }
+    @keyframes oF2 { 0%, 33% { transform: scaleX(0); } 39%, 100% { transform: scaleX(1); } }
+    @keyframes oF3 { 0%, 39% { transform: scaleX(0); } 45%, 100% { transform: scaleX(1); } }
+    @keyframes oCap1 { 0%, 1% { opacity: 0; } 3%, 17% { opacity: 1; } 19%, 100% { opacity: 0; } }
+    @keyframes oCap2 { 0%, 20% { opacity: 0; } 23%, 43% { opacity: 1; } 46%, 100% { opacity: 0; } }
+    @keyframes oCap3 { 0%, 46% { opacity: 0; } 49%, 59% { opacity: 1; } 62%, 100% { opacity: 0; } }
+    @keyframes oCap4 { 0%, 62% { opacity: 0; } 65%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .o-car, .o-card, .o-badge, .o-fill, .o-bob, .cap span { animation: none !important; }
-      .o-car { transform: translateX(250px); } .o-badge, .o-card { opacity: 1; }
+      .o-car, .o-card, .o-badge, .o-fill, .o-person, .o-drv, .o-leg, .cap span { animation: none !important; }
+      .o-car { transform: translateX(250px); } .o-person { transform: translateX(215px); } .o-drv { opacity: 0; }
       .cap span { opacity: 0; } .cap span:nth-child(3) { opacity: 1; }
     }
 
@@ -116,9 +122,7 @@ const journey = [
       background: radial-gradient(circle at 35% 35%, rgba(242,182,50,.55), transparent 48%), radial-gradient(circle at 68% 42%, rgba(233,105,79,.40), transparent 52%), radial-gradient(circle at 48% 72%, rgba(111,176,211,.42), transparent 52%); filter: blur(24px); animation: drift 18s ease-in-out infinite alternate; }
     @keyframes drift { to { transform: translate(-80px, 60px) scale(1.08); } }
     .hero .wrap { position: relative; width: 100%; }
-    .where { font-size: 1rem; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
-    .where::before { content: ''; width: 36px; height: 1px; background: var(--muted); }
-    h1 { font-weight: 300; font-size: clamp(3.4rem, 11vw, 10rem); letter-spacing: -.055em; line-height: .94; max-width: 1100px; }
+        h1 { font-weight: 300; font-size: clamp(3.4rem, 11vw, 10rem); letter-spacing: -.055em; line-height: .94; max-width: 1100px; }
     h1 .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
     h1 .ln > span { display: inline-block; transform: translateY(105%); animation: rise 1.3s var(--ease) forwards; }
     h1 .ln:nth-child(2) > span { animation-delay: .12s; }
@@ -220,16 +224,15 @@ const journey = [
       <div class="glow" aria-hidden="true"></div>
       <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="where">Dallas, Texas</p>
         <h1 aria-label="Hi, I'm Desheng.">
           <span class="ln" aria-hidden="true"><span>Hi, I'm</span></span>
           <span class="ln" aria-hidden="true"><span><em>Desheng</em>.</span></span>
         </h1>
         <div class="hero-foot">
-          <p>I'm a software engineer who loves building things, a good competition, and learning how things work. <b>Currently at Capital One.</b></p>
+          <p>Software engineer at Capital One in Dallas, Texas.</p>
           <div class="btns">
-            <a class="pill solid" href="#journey">My story <span class="ar">↓</span></a>
-            <a class="pill" href="#contact">Say hello <span class="ar">→</span></a>
+            <a class="pill solid" href="#journey">Journey <span class="ar">↓</span></a>
+            <a class="pill" href="#contact">Contact <span class="ar">→</span></a>
           </div>
         </div>
       </div>
@@ -239,8 +242,8 @@ const journey = [
       <div class="wrap row">
         <div class="lbl rv"><i>01</i>About</div>
         <div>
-          <p class="big rv">I'm a software engineer at Capital One, a UT Austin engineer by training, and I grew up in Houston. <span>I like building things that work, and I do my best work alongside people who push me to improve.</span></p>
-          <p class="sm rv">By day I build software for auto dealerships. I'm happiest when I'm building alongside people who care about doing it well.</p>
+          <p class="big rv">I'm a software engineer at Capital One in Dallas. <span>I graduated from UT Austin and grew up in Houston.</span></p>
+          <p class="sm rv">I work on backend software for auto dealerships, mainly in Java and Spring on AWS.</p>
         </div>
       </div>
     </section>
@@ -249,10 +252,10 @@ const journey = [
       <div class="wrap row">
         <div class="lbl rv"><i>02</i>What I do</div>
         <div>
-          <p class="big rv">I build software for auto dealerships, <span>and now the offers that help their customers finance a car.</span></p>
-          <p class="sm rv">At Capital One I build software for dealerships, the tools they use to get customers into the right car. I recently moved to a new team that generates personalized car loan offers for dealerships, so the people they work with see terms that fit them. Most of it is backend work in Java and Spring, running on AWS.</p>
+          <p class="big rv">I build software for auto dealerships, <span>including personalized car loan offers.</span></p>
+          <p class="sm rv">At Capital One I build software that dealerships use to help customers finance a car. My current team generates personalized loan offers for those dealerships. The work is mostly backend, in Java and Spring on AWS.</p>
           <div class="tools rv"><span>Java</span><span>Spring</span><span>AWS</span><span>Python</span><span>React</span><span>PostgreSQL</span></div>
-          <div class="offer rv" id="offer" role="img" aria-label="Animation: a customer arrives at a dealership, receives a personalized loan offer, approves it and drives home.">
+          <div class="offer rv" id="offer" role="img" aria-label="Animation: a customer walks into a dealership, a personalized loan offer is generated and approved, and the customer drives away in the new car.">
             <svg viewBox="0 0 720 270" aria-hidden="true">
               <rect x="0" y="212" width="720" height="58" fill="#cfc8b8"/>
               <g stroke="#f4efe2" stroke-width="3" stroke-dasharray="26 22"><line x1="0" y1="242" x2="720" y2="242"/></g>
@@ -276,19 +279,27 @@ const journey = [
                 <rect class="o-fill f3" x="500" y="136" width="140" height="10" rx="5" fill="#5fae7a"/>
                 <g class="o-badge"><rect x="560" y="156" width="104" height="26" rx="13" fill="#5fae7a"/><text x="612" y="173" text-anchor="middle" font-size="12" fill="#fff" font-family="Inter Tight, sans-serif">Approved ✓</text></g>
               </g>
-              <g class="o-car"><g class="o-bob">
+              <g class="o-car">
                 <rect x="0" y="168" width="124" height="38" rx="12" fill="#e9694f"/>
                 <path d="M24 170 L40 140 H88 L106 170 Z" fill="#e9694f"/>
                 <path d="M33 168 L45 146 H64 V168 Z M69 168 V146 H85 L98 168 Z" fill="#d8ebf3"/>
+                <g class="o-drv"><circle cx="80" cy="158" r="8" fill="#e8b98f"/><path d="M72 156 a8 8 0 0 1 16 0 z" fill="#3a2f2a"/></g>
                 <circle cx="30" cy="206" r="14" fill="#1b1a18"/><circle cx="30" cy="206" r="5" fill="#eae6dd"/>
                 <circle cx="96" cy="206" r="14" fill="#1b1a18"/><circle cx="96" cy="206" r="5" fill="#eae6dd"/>
+              </g>
+              <g transform="translate(0 212)"><g class="o-person">
+                <rect class="o-leg" x="-7" y="-24" width="6" height="24" rx="3" fill="#3a3a52"/>
+                <rect class="o-leg l2" x="1" y="-24" width="6" height="24" rx="3" fill="#3a3a52"/>
+                <rect x="-10" y="-52" width="20" height="32" rx="9" fill="#a597dc"/>
+                <circle cx="0" cy="-61" r="9" fill="#e8b98f"/>
+                <path d="M-9 -63 a9 9 0 0 1 18 0 q-9 -4 -18 0 z" fill="#3a2f2a"/>
               </g></g>
             </svg>
             <div class="cap" aria-hidden="true">
-              <span><b>1</b> A customer visits the dealership</span>
+              <span><b>1</b> A customer walks into the dealership</span>
               <span><b>2</b> A personalized loan offer is generated</span>
-              <span><b>3</b> The customer reviews and approves</span>
-              <span><b>4</b> They drive home in their new car</span>
+              <span><b>3</b> The customer approves the offer</span>
+              <span><b>4</b> They drive off in the new car</span>
             </div>
           </div>
         </div>
@@ -300,8 +311,8 @@ const journey = [
         <div class="row">
           <div class="lbl rv"><i>03</i>Outside of work</div>
           <div>
-            <p class="big rv">When I'm not coding, <span>I'm playing. Basketball, soccer or video games, one of the three.</span></p>
-            <p class="sm rv">Here's a little of the first one. Hit shoot when the marker is in the green. See how long a streak you can build.</p>
+            <p class="big rv">Outside of work, <span>I play basketball, soccer and video games.</span></p>
+            <p class="sm rv">Try the free-throw game below. Hit Shoot when the marker is in the green to build a streak.</p>
           </div>
         </div>
         <div class="game rv" id="game">
@@ -323,7 +334,7 @@ const journey = [
       <div class="wrap">
         <div class="row" style="margin-bottom:56px">
           <div class="lbl rv"><i>04</i>Journey</div>
-          <p class="big rv">How I got here, <span>one step at a time.</span></p>
+          <p class="big rv">Education and <span>career.</span></p>
         </div>
         <div>
           {journey.map((j, i) => (
@@ -336,7 +347,7 @@ const journey = [
     <section class="contact c-coral" id="contact">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <h2 class="rv">Let's <em>talk</em>.</h2>
+        <h2 class="rv">Get in <em>touch</em>.</h2>
         <button class="mail rv" id="copy-mail">{links.email}<small>Click to copy</small></button>
         <div class="btns rv">
           <a class="pill solid" href={`mailto:${links.email}`}>Email me <span class="ar">→</span></a>
