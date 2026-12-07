@@ -61,6 +61,40 @@ const journey = [
     a:focus-visible, button:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; border-radius: 6px; }
     .pill:focus-visible { border-radius: 999px; }
 
+
+    /* car loan offer animation */
+    .offer { margin-top: 64px; background: #fffdf8; border: 1px solid var(--line); border-radius: 24px; padding: 20px 20px 18px; max-width: 760px; }
+    .offer svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 14px; background: linear-gradient(#e6f1f5, #f4efe2 78%); }
+    .offer .cap { position: relative; height: 1.6em; margin-top: 14px; color: var(--muted); font-size: 1rem; }
+    .offer .cap span { position: absolute; inset: 0; opacity: 0; }
+    .offer .cap b { font-weight: 500; color: var(--text); }
+    .o-car, .o-card, .o-badge, .o-fill { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-play-state: paused; }
+    .offer.run .o-car, .offer.run .o-card, .offer.run .o-badge, .offer.run .o-fill, .offer.run .cap span { animation-play-state: running; }
+    .o-car { animation-name: oCar; } .o-card { animation-name: oCard; transform-box: fill-box; transform-origin: 20% 100%; }
+    .o-badge { animation-name: oBadge; transform-box: fill-box; transform-origin: center; }
+    .o-fill { transform-box: fill-box; transform-origin: left center; }
+    .o-fill.f1 { animation-name: oF1; } .o-fill.f2 { animation-name: oF2; } .o-fill.f3 { animation-name: oF3; }
+    .o-bob { animation: oBob .5s ease-in-out infinite alternate; animation-play-state: paused; }
+    .offer.run .o-bob { animation-play-state: running; }
+    .cap span { animation: oCap 12s infinite; animation-play-state: paused; }
+    .cap span:nth-child(2) { animation-name: oCap2; } .cap span:nth-child(3) { animation-name: oCap3; } .cap span:nth-child(4) { animation-name: oCap4; }
+    @keyframes oCar { 0% { transform: translateX(-170px); } 24%, 62% { transform: translateX(250px); } 92%, 100% { transform: translateX(780px); } }
+    @keyframes oCard { 0%, 26% { opacity: 0; transform: scale(.85); } 32%, 62% { opacity: 1; transform: scale(1); } 68%, 100% { opacity: 0; transform: scale(.95); } }
+    @keyframes oBadge { 0%, 50% { opacity: 0; transform: scale(.6); } 55%, 62% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1); } }
+    @keyframes oF1 { 0%, 33% { transform: scaleX(0); } 38%, 100% { transform: scaleX(1); } }
+    @keyframes oF2 { 0%, 38% { transform: scaleX(0); } 43%, 100% { transform: scaleX(1); } }
+    @keyframes oF3 { 0%, 43% { transform: scaleX(0); } 49%, 100% { transform: scaleX(1); } }
+    @keyframes oBob { to { transform: translateY(-2px); } }
+    @keyframes oCap { 0%, 2% { opacity: 0; } 5%, 21% { opacity: 1; } 24%, 100% { opacity: 0; } }
+    @keyframes oCap2 { 0%, 25% { opacity: 0; } 29%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes oCap3 { 0%, 50% { opacity: 0; } 53%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
+    @keyframes oCap4 { 0%, 65% { opacity: 0; } 69%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .o-car, .o-card, .o-badge, .o-fill, .o-bob, .cap span { animation: none !important; }
+      .o-car { transform: translateX(250px); } .o-badge, .o-card { opacity: 1; }
+      .cap span { opacity: 0; } .cap span:nth-child(3) { opacity: 1; }
+    }
+
     /* nav */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
     nav.solid { background: rgba(243,240,233,.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
@@ -112,7 +146,7 @@ const journey = [
     .lbl { font-size: .95rem; color: var(--muted); display: flex; gap: 14px; }
     .lbl i { font-style: normal; color: var(--c, var(--dim)); font-weight: 600; font-variant-numeric: tabular-nums; }
     .big { font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 3.4rem); letter-spacing: -.035em; line-height: 1.12; }
-    .big span { color: var(--muted); }
+    .big span { color: var(--sand); }
     .sm { margin-top: 36px; max-width: 560px; color: var(--muted); font-size: 1.15rem; }
     .sm + .sm { margin-top: 18px; }
 
@@ -218,6 +252,45 @@ const journey = [
           <p class="big rv">I build software for auto dealerships, <span>and now the offers that help their customers finance a car.</span></p>
           <p class="sm rv">At Capital One I build software for dealerships, the tools they use to get customers into the right car. I recently moved to a new team that generates personalized car loan offers for dealerships, so the people they work with see terms that fit them. Most of it is backend work in Java and Spring, running on AWS.</p>
           <div class="tools rv"><span>Java</span><span>Spring</span><span>AWS</span><span>Python</span><span>React</span><span>PostgreSQL</span></div>
+          <div class="offer rv" id="offer" role="img" aria-label="Animation: a customer arrives at a dealership, receives a personalized loan offer, approves it and drives home.">
+            <svg viewBox="0 0 720 270" aria-hidden="true">
+              <rect x="0" y="212" width="720" height="58" fill="#cfc8b8"/>
+              <g stroke="#f4efe2" stroke-width="3" stroke-dasharray="26 22"><line x1="0" y1="242" x2="720" y2="242"/></g>
+              <circle cx="640" cy="52" r="24" fill="#f2b632" opacity=".55"/>
+              <g>
+                <rect x="36" y="112" width="170" height="100" rx="6" fill="#f9ddd3"/>
+                <rect x="28" y="100" width="186" height="16" rx="4" fill="#e9694f"/>
+                <rect x="56" y="140" width="46" height="72" rx="3" fill="#d8ebf3"/>
+                <rect x="124" y="140" width="56" height="40" rx="3" fill="#d8ebf3"/>
+                <text x="121" y="92" text-anchor="middle" font-size="13" fill="#6c675f" font-family="Inter Tight, sans-serif">Dealership</text>
+              </g>
+              <g class="o-card">
+                <rect x="410" y="22" width="270" height="168" rx="16" fill="#fffdf8" stroke="#1b1a18" stroke-opacity=".14"/>
+                <text x="430" y="52" font-size="15" fill="#1b1a18" font-family="Inter Tight, sans-serif">Your personalized offer</text>
+                <g font-size="12" fill="#6c675f" font-family="Inter Tight, sans-serif">
+                  <text x="430" y="86">Rate</text><text x="430" y="116">Term</text><text x="430" y="146">Payment</text>
+                </g>
+                <g fill="#ece8de"><rect x="500" y="76" width="160" height="10" rx="5"/><rect x="500" y="106" width="160" height="10" rx="5"/><rect x="500" y="136" width="160" height="10" rx="5"/></g>
+                <rect class="o-fill f1" x="500" y="76" width="120" height="10" rx="5" fill="#6fb0d3"/>
+                <rect class="o-fill f2" x="500" y="106" width="90" height="10" rx="5" fill="#f2b632"/>
+                <rect class="o-fill f3" x="500" y="136" width="140" height="10" rx="5" fill="#5fae7a"/>
+                <g class="o-badge"><rect x="560" y="156" width="104" height="26" rx="13" fill="#5fae7a"/><text x="612" y="173" text-anchor="middle" font-size="12" fill="#fff" font-family="Inter Tight, sans-serif">Approved ✓</text></g>
+              </g>
+              <g class="o-car"><g class="o-bob">
+                <rect x="0" y="168" width="124" height="38" rx="12" fill="#e9694f"/>
+                <path d="M24 170 L40 140 H88 L106 170 Z" fill="#e9694f"/>
+                <path d="M33 168 L45 146 H64 V168 Z M69 168 V146 H85 L98 168 Z" fill="#d8ebf3"/>
+                <circle cx="30" cy="206" r="14" fill="#1b1a18"/><circle cx="30" cy="206" r="5" fill="#eae6dd"/>
+                <circle cx="96" cy="206" r="14" fill="#1b1a18"/><circle cx="96" cy="206" r="5" fill="#eae6dd"/>
+              </g></g>
+            </svg>
+            <div class="cap" aria-hidden="true">
+              <span><b>1</b> A customer visits the dealership</span>
+              <span><b>2</b> A personalized loan offer is generated</span>
+              <span><b>3</b> The customer reviews and approves</span>
+              <span><b>4</b> They drive home in their new car</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -476,6 +549,11 @@ const journey = [
       });
       draw();
       /*TESTHOOK*/
+    })();
+    (function () {
+      var o = document.getElementById('offer');
+      if (!o || !('IntersectionObserver' in window)) { if (o) o.classList.add('run'); return; }
+      new IntersectionObserver(function (es) { o.classList.toggle('run', es[0].isIntersecting); }, { threshold: 0.25 }).observe(o);
     })();
   </script>
 </body>
