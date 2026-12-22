@@ -42,6 +42,8 @@ const games = [
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="apple-mobile-web-app-title" content="Desheng" />
+  <link rel="preload" as="image" href="/start-tall.webp" media="(max-aspect-ratio: 85/100)" />
+  <link rel="preload" as="image" href="/start-wide.webp" media="not all and (max-aspect-ratio: 85/100)" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231b1a18' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8742e'/%3E%3Cpath d='M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53'/%3E%3C/g%3E%3C/svg%3E" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: 'Desheng Liu', jobTitle: 'Software Engineer',
@@ -71,7 +73,7 @@ const games = [
     #menu .top { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--gut); font-weight: 500; } #menu ul { list-style: none; padding: 24px var(--gut); } #menu li a { display: block; padding: 8px 0; font-size: 2.3rem; line-height: 1.15; letter-spacing: -.03em; text-decoration: none; }
 
     /* without the 3D scene, this is a normal page */
-    #gl, #cloud, .lab, .needs { display: none; }
+    #gl, #cloud, #poster, .lab, .needs { display: none; }
     main { background: linear-gradient(transparent 50vh, rgba(7, 4, 20, .9) 88vh, #070414 100vh) top / 100% 100vh no-repeat, url(/neon-court.jpg) center top / auto 100vh no-repeat; } @media (max-width: 800px) { main { background: linear-gradient(transparent 50vw, #070414 86vw) 0 72px / 100% 87vw no-repeat, url(/neon-court.jpg) 50% 72px / 154vw auto no-repeat; } #hero { min-height: calc(87vw + 200px); } } .p { padding: 56px var(--gut); max-width: 60rem; } #hero { min-height: 100vh; display: flex; align-items: flex-end; }
     .p p { margin-top: 14px; max-width: 33rem; } .offer { margin-top: 24px; width: min(350px, 100%); padding: 18px 22px 22px; border-radius: 18px; background: var(--glass); border: 1px solid var(--line); font-weight: 500; }
     .offer dl { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 11px 18px; align-items: center; color: var(--soft); } .offer dd { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); } .offer i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
@@ -81,6 +83,9 @@ const games = [
 
     /* with the 3D scene: panels float over a fixed canvas and follow the scroll */
     .scene body { height: 1700vh; } .scene main { background: none; }
+    /* a still of the first view, shown while the 3D scene is built */
+    .scene #poster { display: block; position: fixed; inset: 0; width: 100%; height: 100lvh; background: url(/start-wide.webp) center / cover; } @media (max-aspect-ratio: 85/100) { .scene #poster { background-image: url(/start-tall.webp); } }
+    .scene:not(.up) #hero { opacity: 1; }
     .scene #gl, .scene #cloud { display: block; position: fixed; inset: 0; width: 100%; height: 100lvh; } .scene #gl { opacity: 0; transition: opacity 1s ease; touch-action: pan-y; } .scene.up #gl { opacity: 1; } .scene #cloud { background: radial-gradient(circle at 50% 60%, #4a1f74, #0d061d 75%); opacity: 0; pointer-events: none; }
     .scene header { position: fixed; } .scene header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -36px; background: linear-gradient(rgba(8, 4, 20, .72), transparent); pointer-events: none; }
     .scene .needs { display: block; }
@@ -116,7 +121,7 @@ const games = [
   </style>
 </head>
 <body>
-  <canvas id="gl" aria-hidden="true"></canvas><div id="cloud"></div>
+  <div id="poster"></div><canvas id="gl" aria-hidden="true"></canvas><div id="cloud"></div>
   <header>
     <a href="#hero">Desheng Liu</a>
     <nav aria-label="Main">{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={resume} target="_blank" rel="noreferrer">Resume</a></nav>
