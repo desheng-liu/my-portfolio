@@ -17,11 +17,13 @@ Desheng Liu's personal portfolio. A static, single-page Astro site hosted on Clo
 
 ## Design rules
 
-- Light and warm, with bold flat color sections. The base background is a very light cool blue (`--paper`). Colors are CSS variables at the top of the `<style>` block.
-- One typeface: Figtree, self-hosted. Large regular-weight headings, letter spacing no tighter than -0.04em. No serif accents, eyebrow labels or section numbers.
-- The signature is the basketball as the full stop after "Desheng", which is also the free-throw game. On phones the hoop moves to the left.
-- Motion is limited to the free-throw game, the piano, the sorting visualizer and the loan offer scene, which plays once. No section fade-ins.
-- Illustrations are flat inline SVG. No stock imagery or emoji.
+- Dark neon night scene in 3D (three.js), driven by scroll. Magenta, cyan and violet light on near-black.
+- The scene is in `src/scripts/scene.js`. Text panels and styles are in `src/pages/index.astro`.
+- One typeface: Figtree, self-hosted. No eyebrow labels or section numbers.
+- The signature is the basketball as the full stop after "Desheng", which is also the free-throw game.
+- Text must stay readable over the scene at desktop, tablet and phone widths.
+- Keep the reduced-motion mode and the plain-page fallback working.
+- No stock imagery or emoji.
 
 ## Content notes
 
