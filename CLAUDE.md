@@ -17,12 +17,11 @@ Desheng Liu's personal portfolio. A static, single-page Astro site hosted on Clo
 
 ## Design rules
 
-- Light, warm and editorial, inspired by Squarespace: warm off-white background (not pure white), near-black text, large light-weight sans type (Inter Tight) with italic serif accents (Instrument Serif) in a clay color, hairline dividers, pill buttons with arrows, lots of whitespace.
-- Color: a soft multi-color palette (coral, sun, sage, sky, rose, lilac plus pale tints) defined as CSS variables. Use tinted section bands, chips and date pills for color; keep text near-black.
-- Type-led: no stock imagery or emoji. Subtle motion only (line reveals, fades, slow glow). The one playful exception is the basketball free-throw minigame in the Outside of work section (canvas code at the bottom of `index.astro`; best streak is saved in localStorage).
-- Tone: a personal "about me" site in first person, warm and plain. Not a sales pitch. Do not lead with impact statistics or metrics.
-- Respect `prefers-reduced-motion` for any new animation.
-- Keep it a single self-contained page unless there's a clear reason to split it.
+- Light and warm, with bold flat color sections. The base background is a very light cool blue (`--paper`). Colors are CSS variables at the top of the `<style>` block.
+- One typeface: Figtree, self-hosted. Large regular-weight headings, letter spacing no tighter than -0.04em. No serif accents, eyebrow labels or section numbers.
+- The signature is the basketball as the full stop after "Desheng", which is also the free-throw game. On phones the hoop moves to the left.
+- Motion is limited to the free-throw game, the piano, the sorting visualizer and the loan offer scene, which plays once. No section fade-ins.
+- Illustrations are flat inline SVG. No stock imagery or emoji.
 
 ## Content notes
 
