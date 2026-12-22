@@ -13,6 +13,7 @@ const resume = 'https://drive.google.com/file/d/1xjKbLFT2mhA8dybXVM-Nxmzd9_7yMkK
 const nav = [
   { href: '#work', label: 'Work' },
   { href: '#journey', label: 'Journey' },
+  { href: '#piano', label: 'Projects' },
   { href: '#outside', label: 'Outside work' },
 ];
 
@@ -20,6 +21,24 @@ const places = [
   { name: 'Houston', color: 'sky', text: 'Where I grew up. I also interned at JPMorgan Chase here and in Austin, in 2023 and 2024.' },
   { name: 'Austin', color: 'sun', text: 'Electrical and Computer Engineering at UT Austin, class of 2025, with a certificate in Data Sciences. I mentored students through SEEK and was concertmaster of the university orchestra.' },
   { name: 'Dallas', color: 'coral', text: 'Interned at Southwest Airlines, then started at Capital One in August 2025. AWS Certified Solutions Architect – Associate since February 2026.' },
+];
+
+const repo = (name) => `${links.github}/${name}`;
+
+// Notes from key 0 to key 3 of the Digital-Piano-6-Bit-DAC project.
+const notes = [
+  { name: 'E', hz: 329.6 },
+  { name: 'A♭', hz: 415.3 },
+  { name: 'B', hz: 493.9 },
+  { name: 'D♭', hz: 554.4 },
+];
+
+const sorts = ['Insertion', 'Bubble', 'Selection'];
+
+const games = [
+  { name: 'Space Invaders', text: 'Python and Pygame', href: repo('Space-Invaders') },
+  { name: 'Space Invaders, again', text: 'C and assembly on a microcontroller', href: repo('Embedded-Systems-Space-Invaders') },
+  { name: 'Save Simba', text: 'Assembly. Get Simba home without running into a hyena', href: repo('Save-Simba') },
 ];
 ---
 <!doctype html>
@@ -42,7 +61,7 @@ const places = [
   })} />
   <style is:global>
     :root {
-      --paper: #f3f0e9; --card: #fffdf8; --ink: #1b1a18; --muted: #57534c;
+      --paper: #f2f7f9; --card: #fffdf8; --ink: #1b1a18; --muted: #57534c;
       --coral: #e9694f; --sun: #f2b632; --sage: #5fae7a; --sky: #6fb0d3; --lilac: #a597dc; --floor: #e8a572; --road: #cfc8b8;
       --t-sun: #f8e8bd; --t-sky: #d8ebf3; --t-sage: #dcebdc; --t-lilac: #e5e0f5; --t-coral: #f9ddd3;
       --sans: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -65,7 +84,9 @@ const places = [
     .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 1.0625rem; font-weight: 500; line-height: 1; transition: background-color .18s ease, color .18s ease, transform .14s var(--ease-out); }
     .pill:focus-visible { border-radius: 999px; }
     .pill.solid { background: var(--ink); color: var(--paper); }
+    #sort { min-width: 116px; }
     .pill:active { transform: scale(.97); }
+    .pill[aria-disabled=true] { opacity: .5; }
     @media (hover: hover) and (pointer: fine) {
       .pill:hover { background: var(--ink); color: var(--paper); }
       .pill.solid:hover { background: var(--card); color: var(--ink); }
@@ -84,7 +105,7 @@ const places = [
     @starting-style { #menu[open] { opacity: 0; transform: translateY(-12px); } }
     #menu .top { height: 80px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; font-size: 1.0625rem; }
     #menu ul { list-style: none; padding: 48px 20px 0; }
-    #menu li a { display: block; padding: 7px 0; font-size: 2.5rem; line-height: 1.1; letter-spacing: -.035em; }
+    #menu li a { display: block; padding: 7px 0; font-size: 2.4rem; line-height: 1.1; letter-spacing: -.035em; }
     #menu > svg { position: absolute; right: 28px; bottom: 148px; width: 60px; }
 
     /* hero */
@@ -103,8 +124,8 @@ const places = [
     #bits { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
     #bits i { position: absolute; border-radius: 1px; }
     .floor { background: var(--floor); border-top: 2.5px solid var(--ink); padding: 44px var(--gut) 48px; min-height: 230px; display: flex; align-items: center; justify-content: space-between; gap: 40px 64px; }
-    .floor > p { font-size: 1.5rem; line-height: 1.42; letter-spacing: -.01em; max-width: 21em; text-wrap: balance; }
-    .play { width: min(560px, 50%); }
+    .floor > p { font-size: 1.5rem; line-height: 1.42; letter-spacing: -.01em; max-width: 19em; text-wrap: balance; }
+    .floor > p { flex: 0 1 auto; } .play { flex: 0 0 min(560px, 52%); }
     .ctl { display: flex; align-items: center; gap: 24px; }
     .meter { position: relative; flex: 1; height: 30px; border: 2.5px solid var(--ink); border-radius: 999px; background: linear-gradient(90deg, var(--coral) 0 24.5%, var(--sun) 0 39.6%, var(--sage) 0 60.4%, var(--sun) 0 75.5%, var(--coral) 0); }
     #track { position: absolute; inset: -10px 6px; }
@@ -123,15 +144,16 @@ const places = [
     .intro > div { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 80px; }
     .intro .muted { max-width: 34em; }
     .intro .stack { font-size: 1.0625rem; font-weight: 500; max-width: 19em; }
-    .story { list-style: none; margin: 72px calc(var(--gut) * -1) 0; display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
-    .stage { position: relative; height: clamp(330px, 30vw, 460px); background: linear-gradient(var(--road), var(--road)) 0 100% / 100% 86px no-repeat, var(--t-sun); }
+    .story { list-style: none; margin: 72px calc(var(--gut) * -1) 0; display: grid; grid-template-columns: calc(var(--gut) + (100vw - 2 * var(--gut)) * .34) 1fr 1fr; overflow: hidden; }
+    .stage { position: relative; height: clamp(350px, 30vw, 460px); background: linear-gradient(var(--road), var(--road)) 0 100% / 100% 86px no-repeat, var(--t-sun); }
     .stage::after { content: ''; position: absolute; inset: auto 0 38px; height: 5px; background: repeating-linear-gradient(90deg, var(--card) 0 11%, transparent 11% 20%); }
     .stage > * { position: absolute; z-index: 1; }
     .story p { padding: 22px 24px 0 0; font-size: 1.0625rem; font-weight: 500; }
     .story li:first-child p { padding-left: var(--gut); }
-    .shop { left: var(--gut); bottom: 85px; width: min(62%, 350px); }
-    .guy { right: 4%; bottom: 85px; height: 134px; }
-    .offer { left: 0; right: 12%; max-width: 390px; bottom: 150px; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 20px 24px 24px; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
+    .story { --sw: min(350px, calc((100vw - 2 * var(--gut)) * .24)); }
+    .shop { left: var(--gut); bottom: 85px; width: var(--sw); }
+    .guy { left: calc(var(--gut) + var(--sw) * .275); margin-left: -22px; bottom: 85px; height: 134px; }
+    .offer { left: 0; right: 12%; max-width: 390px; bottom: clamp(122px, 10.5vw, 160px); background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 20px 24px 24px; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
     .offer dl { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; align-items: center; font-weight: 500; }
     .offer dd { height: 12px; border-radius: 6px; background: #e4ded1; overflow: hidden; }
     .offer dd i { display: block; height: 100%; border-radius: 6px; transform-origin: 0 50%; }
@@ -164,19 +186,55 @@ const places = [
     .stops h3::before { content: ''; position: absolute; left: 0; margin-top: .26em; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--c); }
     .stops p { max-width: 35em; }
 
+    .repo { font-size: 1.0625rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; padding: 12px 0; display: inline-block; }
+
+    #piano { background: var(--ink); color: var(--card); padding-bottom: 0; overflow: hidden; }
+    #piano :focus-visible { outline-color: var(--sun); }
+    .lead { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: last baseline; gap: 8px 80px; }
+    .lead p { max-width: 34em; }
+    #piano .lead p { color: #d3cdc3; }
+    #wave { width: calc(100% + 2 * var(--gut)); margin: 56px calc(var(--gut) * -1) 0; height: 150px; }
+    #wave path { fill: none; stroke: var(--sun); stroke-width: 3; vector-effect: non-scaling-stroke; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 48px; }
+    .keys button { min-width: 0; height: clamp(220px, 24vw, 340px); background: var(--card); color: var(--ink); border-radius: 0 0 18px 18px; margin-bottom: 96px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 24px; text-align: left; font-size: 2.125rem; font-weight: 500; line-height: 1.1; letter-spacing: -.025em; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 0; transition: transform .16s var(--ease-out), background-color .16s ease; }
+    .keys button.on { transform: scaleY(.965); transition-duration: .05s; }
+    .keys button:nth-child(1).on { background: var(--sky); } .keys button:nth-child(2).on { background: var(--sun); } .keys button:nth-child(3).on { background: var(--coral); } .keys button:nth-child(4).on { background: var(--sage); }
+    .keys small { font-size: 1.0625rem; letter-spacing: 0; font-weight: 400; margin-top: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    #sorting { background: var(--t-sky); }
+    #bars { height: clamp(220px, 26vw, 360px); margin-top: 56px; display: flex; gap: clamp(2px, .5vw, 7px); }
+    #bars i { flex: 1; height: 100%; background: var(--ink); transform-origin: 50% 100%; }
+    #bars i.a { background: #c2412a; } #bars.done i { background: #3f8a5a; }
+    .sortctl { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .sortctl fieldset { border: 0; display: flex; border-radius: 999px; background: var(--card); padding: 4px; }
+    .sortctl label { position: relative; cursor: pointer; }
+    .sortctl input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .sortctl label span { display: flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 1.0625rem; font-weight: 500; }
+    .sortctl input:checked + span { background: var(--ink); color: var(--paper); }
+    .sortctl input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+    #sort-msg { font-size: 1.0625rem; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: auto; }
+
+    #games { background: var(--paper); }
+    .gamelist { list-style: none; margin-top: 40px; }
+    .gamelist a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; padding: 30px 0; border-top: 1.5px solid var(--ink); }
+    .gamelist li:last-child a { border-bottom: 1.5px solid var(--ink); }
+    .gamelist b { font-weight: 500; font-size: 2.125rem; line-height: 1.15; letter-spacing: -.025em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+    @media (hover: hover) and (pointer: fine) { .gamelist a:hover b, .repo:hover { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 6px; } }
+
     #outside { background: var(--t-lilac); }
     #outside h2 { font-size: clamp(2.6rem, 6.1vw, 5.5rem); line-height: 1.14; }
     #outside h2 span { display: block; } #outside b { font-weight: inherit; white-space: nowrap; }
     #outside svg { display: inline-block; height: .82em; width: auto; vertical-align: -.1em; margin-right: .1em; }
 
     #contact { background: var(--t-coral); padding-bottom: 36px; }
+    #contact b { font-weight: inherit; white-space: nowrap; }
     #contact h2 { font-size: clamp(4rem, 9vw, 8rem); line-height: .95; }
-    .mail { display: inline-flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 48px 0 40px; padding: 8px 0; font-size: clamp(1.45rem, 2.4vw, 2.125rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
+    .mail { display: inline-flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 48px 0 40px; padding: 10px 0; font-size: clamp(1.45rem, 2.4vw, 2.125rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-align: left; overflow-wrap: anywhere; max-width: 100%; }
     .mail small { font-size: 1.0625rem; letter-spacing: 0; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
     .links { display: flex; flex-wrap: wrap; gap: 14px; }
     footer { margin-top: 110px; font-size: 1.0625rem; color: var(--muted); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1040px) {
       :root { --gut: 20px; }
       body { font-size: 1.125rem; }
       .bar nav { display: none; }
@@ -192,24 +250,55 @@ const places = [
       .meter { flex: none; }
       #work { padding-bottom: 0; }
       h2 { text-wrap: pretty; } .intro > div { margin-top: 24px; }
-      .story { grid-template-columns: 1fr; margin-top: 56px; background: var(--t-sun); }
-      .story p, .story li:first-child p { padding: 16px 20px 34px; }
+      .play { flex: none; } .story { grid-template-columns: 1fr; margin-top: 56px; background: var(--t-sun); }
+      .story p, .story li:first-child p { padding: 16px var(--gut) 34px; }
       .stage { height: 250px; }
       .story li:nth-child(2) .stage { height: auto; background: none; }
       .story li:nth-child(2) .stage::after { display: none; }
-      .offer { position: static; margin: 0 20px; max-width: none; }
-      .shop { width: 210px; bottom: 85px; } .guy { height: 104px; right: 18%; }
+      .offer { position: static; margin: 0 var(--gut); max-width: none; }
+      .story { --sw: 240px; } .guy { height: 104px; margin-left: -17px; }
       .sunny { width: 48px; height: 48px; top: 20px; right: 20px; }
       .car { left: auto; right: 24px; width: 160px; }
       .trip { grid-template-columns: 1fr; gap: 52px; margin-top: 40px; }
       .map { max-width: 330px; } .map text { font-size: 38px; }
       .stops li { padding-left: 34px; }
       .stops h3 { font-size: 1.7rem; } .stops h3::before { width: 18px; height: 18px; }
+      #wave { height: 96px; margin-top: 36px; }
+      .keys { gap: 6px; margin-top: 32px; } .keys button { height: 230px; padding: 14px 10px; font-size: 1.6rem; margin-bottom: 72px; border-radius: 0 0 14px 14px; } .keys small { font-size: min(.9375rem, 3.7vw); }
+      #bars { margin-top: 36px; }
+      .sortctl fieldset { width: 100%; } .sortctl label { flex: 1; } .sortctl label span { justify-content: center; padding: 0 6px; }
+      .sortctl .pill { flex: 1; } .sortctl { max-width: 560px; } #sort-msg { width: 100%; margin: 4px 0 0; min-height: 1.5em; }
+      .gamelist { margin-top: 36px; } .gamelist a { grid-template-columns: 1fr; padding: 22px 0; } .gamelist b { font-size: 1.7rem; }
       #outside h2 { font-size: min(2.6rem, 11vw); line-height: 1.22; } #outside h2 span { display: inline; }
       #contact h2 { font-size: min(21vw, 9rem); }
       .mail { margin: 36px 0 28px; }
       footer { margin-top: 72px; }
     }
+    /* tablets */
+    @media (min-width: 600px) and (max-width: 1040px) {
+      :root { --gut: 48px; }
+      .play { width: 100%; max-width: 560px; }
+      .floor { flex-direction: column; align-items: flex-start; }
+      .story { --sw: 260px; }
+      .trip { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; }
+      #contact h2 { font-size: min(14vw, 8rem); }
+    }
+    /* phones on their side */
+    @media (max-width: 1040px) and (max-height: 500px) {
+      .hero { min-height: 100svh; }
+      .sky { min-height: 0; padding-top: 70px; padding-bottom: 14px; }
+      h1 { --s: min(21svh, 9rem); }
+      .hoop { left: auto; right: 190px; top: auto; bottom: 0; height: 88%; transform: none; }
+      .floor { flex-direction: row; align-items: center; padding-block: 14px; min-height: 0; gap: 32px; }
+      .floor > p { font-size: 1rem; } .play { flex: 1 1 0; } .ctl { flex-direction: row; align-items: center; } .meter { flex: 1; } .say { margin-top: 10px; }
+      #menu { background: var(--t-sky); } #menu > svg { display: none; }
+      #menu ul { padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; } #menu li a { font-size: 1.9rem; }
+    }
+    /* without JavaScript, hide what cannot work */
+    html:not(.js) :is(.play, .keys, #wave, #bars, .sortctl, #copy-t, #menu-btn) { display: none; }
+    html:not(.js) #piano { padding-bottom: 96px; }
+    html:not(.js) .bar { position: absolute; }
+    @media (max-width: 1040px) { html:not(.js) .bar nav { display: flex; gap: 14px; font-size: .9375rem; } html:not(.js) .bar nav .pill, html:not(.js) .bar > div > .txt { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .story.go * { animation: none !important; }
@@ -217,7 +306,6 @@ const places = [
       #menu, .pill { transition-property: opacity, background-color, color; transform: none !important; }
     }
   </style>
-  <noscript><style>.play { display: none; } .bar nav { display: flex !important; gap: 16px !important; font-size: .95rem; } #menu-btn, .bar nav .pill { display: none !important; }</style></noscript>
 </head>
 <body>
   <script is:inline>document.documentElement.classList.add('js');</script>
@@ -256,7 +344,7 @@ const places = [
           <span>Desheng<span class="slot" id="slot"><span class="vh">.</span><svg id="ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8742e" stroke="#1b1a18" stroke-width="3"/><path d="M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53" fill="none" stroke="#1b1a18" stroke-width="3"/></svg></span></span>
         </h1>
         <svg class="hoop front" viewBox="0 0 250 560" fill="none" aria-hidden="true">
-          <path d="M88.0 154L112.0 242M105.3 154L121.3 242M122.6 154L130.6 242M139.9 154L139.9 242M157.2 154L149.2 242M174.5 154L158.5 242M191.8 154L167.8 242M94 176H186M100 198H180M106 220H174" stroke="#fff" stroke-width="3"/><path d="M85 150A55 12 0 0 0 195 150" stroke="#e9694f" stroke-width="8"/>
+          <path d="M88.0 154L112.0 242M105.3 154L121.3 242M122.6 154L130.6 242M139.9 154L139.9 242M157.2 154L149.2 242M174.5 154L158.5 242M191.8 154L167.8 242M94 176H186M100 198H180M106 220H174" stroke="#4f6b78" stroke-width="2.5"/><path d="M85 150A55 12 0 0 0 195 150" stroke="#e9694f" stroke-width="8"/>
         </svg>
         <div id="bits" aria-hidden="true"></div>
       </div>
@@ -309,7 +397,7 @@ const places = [
     <section id="journey">
       <h2>Houston, Austin, Dallas.</h2>
       <div class="trip">
-        <svg class="map" viewBox="55 60 480 540" role="img" aria-label="Map of the route from Houston to Austin to Dallas">
+        <svg class="map" viewBox="55 60 550 540" role="img" aria-label="Map of the route from Houston to Austin to Dallas">
           <path d="M400 566C300 590 170 560 80 500C70 380 150 230 207 96" fill="none" stroke="#3f8a5a" stroke-width="6" stroke-linecap="round"/>
           <g stroke="#1b1a18" stroke-width="3"><circle cx="400" cy="566" r="19" fill="#6fb0d3"/><circle cx="80" cy="500" r="19" fill="#f2b632"/><circle cx="207" cy="96" r="19" fill="#e9694f"/></g>
           <text x="430" y="578" text-anchor="start" id="t-hou">Houston</text><text x="114" y="488">Austin</text><text x="241" y="108">Dallas</text>
@@ -320,13 +408,50 @@ const places = [
       </div>
     </section>
 
+    <section id="piano">
+      <h2>A four-key piano I built at UT.</h2>
+      <div class="lead">
+        <p>The original runs in C on a microcontroller. Hold a key to hear its note. All four play from the same 64-step sound wave.</p>
+        <a class="repo" href={repo('Digital-Piano-6-Bit-DAC')} target="_blank" rel="noreferrer">Piano code on GitHub</a>
+      </div>
+      <svg id="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="wave-p" /></svg>
+      <div class="keys" id="keys" role="group" aria-label="Piano keys">
+        {notes.map((n) => <button type="button" data-hz={n.hz}>{n.name}<small>{n.hz} Hz</small></button>)}
+      </div>
+    </section>
+
+    <section id="sorting">
+      <h2>A sorting visualizer I enjoyed making.</h2>
+      <div class="lead">
+        <p class="muted">I wrote the original in Python. This version runs the same three algorithms.</p>
+        <a class="repo" href={repo('Sorting-Visualizer')} target="_blank" rel="noreferrer">Visualizer code on GitHub</a>
+      </div>
+      <div id="bars" role="img" aria-label="Bars of different heights being sorted from short to tall"></div>
+      <div class="sortctl">
+        <fieldset><legend class="vh">Algorithm</legend>
+          {sorts.map((a, i) => <label><input type="radio" name="algo" value={a} checked={i === 0} /><span>{a}</span></label>)}
+        </fieldset>
+        <button class="pill solid" id="sort" type="button">Sort</button>
+        <button class="pill" id="shuffle" type="button">Shuffle</button>
+        <p id="sort-msg" role="status"></p>
+      </div>
+    </section>
+
+    <section id="games">
+      <h2>A few small games.</h2>
+      <div class="lead"><p class="muted">Each one links to its code on GitHub.</p></div>
+      <ul class="gamelist">
+        {games.map((x) => <li><a href={x.href} target="_blank" rel="noreferrer"><b>{x.name}</b><span class="muted">{x.text}</span></a></li>)}
+      </ul>
+    </section>
+
     <section id="outside">
       <h2><span>Outside of work, I&nbsp;play </span><span><b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8742e" stroke="#1b1a18" stroke-width="3"/><path d="M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53" fill="none" stroke="#1b1a18" stroke-width="3"/></svg>basketball,</b> <b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fffdf8" stroke="#1b1a18" stroke-width="3"/><path d="M32 20L43.4 28.3L39 41.7H25L20.6 28.3Z" fill="#1b1a18"/><path d="M32 20V8M43.4 28.3L56 23M39 41.7L47 54M25 41.7L17 54M20.6 28.3L8 23M24 4L32 9L40 4M58 17L56 23L62 31M53 53L47 54L42 60M22 60L17 54L11 53M2 31L8 23L6 17" fill="none" stroke="#1b1a18" stroke-width="3" stroke-linejoin="round"/></svg>soccer</b> </span><span>and <b><svg viewBox="0 0 104 64" aria-hidden="true"><path d="M30 6H74C92 6 100 26 101 44C102 60 87 63 79 52L73 44H31L25 52C17 63 2 60 3 44C4 26 12 6 30 6Z" fill="#6fb0d3" stroke="#1b1a18" stroke-width="3" stroke-linejoin="round"/><path d="M31 17V33M23 25H39" stroke="#1b1a18" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="29" r="4.5" fill="#f2b632" stroke="#1b1a18" stroke-width="2.5"/><circle cx="80" cy="20" r="4.5" fill="#e9694f" stroke="#1b1a18" stroke-width="2.5"/></svg>video games.</b></span></h2>
     </section>
 
     <section id="contact">
-      <h2>Get in touch<span class="slot"><span class="vh">.</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8742e" stroke="#1b1a18" stroke-width="3"/><path d="M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53" fill="none" stroke="#1b1a18" stroke-width="3"/></svg></span></h2>
-      <button class="mail" id="copy" type="button">{links.email} <small id="copy-t" role="status">Copy</small></button>
+      <h2>Get in <b>touch<span class="slot"><span class="vh">.</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8742e" stroke="#1b1a18" stroke-width="3"/><path d="M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53" fill="none" stroke="#1b1a18" stroke-width="3"/></svg></span></b></h2>
+      <button class="mail" id="copy" type="button">{links.email} <small id="copy-t" aria-live="polite">Copy</small></button>
       <div class="links">
         <a class="pill solid" href={`mailto:${links.email}`}>Email me</a>
         <a class="pill" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
@@ -345,10 +470,10 @@ const places = [
     const onScroll = () => $('bar').classList.toggle('on', scrollY > $('sky').offsetHeight - 80);
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     const menu = $('menu');
-    $('menu-btn').addEventListener('click', () => menu.showModal());
+    $('menu-btn').addEventListener('click', () => { $('menu-btn').focus(); menu.showModal(); });
     $('menu-x').addEventListener('click', () => menu.close());
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.close()));
-    matchMedia('(min-width: 901px)').addEventListener('change', () => menu.open && menu.close());
+    matchMedia('(min-width: 1041px)').addEventListener('change', () => menu.open && menu.close());
     let copyT;
     $('copy').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(email); $('copy-t').textContent = 'Copied'; }
@@ -360,9 +485,80 @@ const places = [
     const story = $('story');
     if ('IntersectionObserver' in window && !calm.matches) {
       story.classList.add('wait');
-      const so = new IntersectionObserver((es) => { if (es[0].isIntersecting) { story.classList.replace('wait', 'go'); so.disconnect(); } }, { threshold: matchMedia('(max-width: 900px)').matches ? 0.15 : 0.5 });
+      const so = new IntersectionObserver((es) => { if (es[0].isIntersecting) { story.classList.replace('wait', 'go'); so.disconnect(); } }, { threshold: matchMedia('(max-width: 1040px)').matches ? 0.15 : 0.5 });
       so.observe(story);
     }
+
+    // ---- piano: the wave table is copied from Sound.c in the original project ----
+    (() => {
+      const SINE = [32,35,38,41,44,47,49,52,54,56,58,59,61,62,62,63,63,63,62,62,61,59,58,56,54,52,49,47,44,41,38,35,32,29,26,23,20,17,15,12,10,8,6,5,3,2,2,1,1,1,2,2,3,5,6,8,10,12,15,17,20,23,26,29];
+      const STEP = 8, REST = 329.6;
+      let ctx, buf, voice = null;
+      function drawWave(hz) {
+        const n = 64 * 2 * hz / REST, w = 1000 / n; let d = '';
+        for (let i = 0; i < n; i++) { const y = (96 - SINE[i % 64] * 92 / 63).toFixed(1); d += `${i ? 'V' : 'M0 '}${y}H${((i + 1) * w).toFixed(1)}`; }
+        $('wave-p').setAttribute('d', d);
+      }
+      function stop() {
+        if (!voice) return;
+        const { src, gain, key } = voice; voice = null; key.classList.remove('on');
+        const t = ctx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(0, t, 0.03); src.stop(t + 0.25);
+      }
+      function start(key) {
+        stop();
+        const hz = +key.dataset.hz;
+        ctx ??= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+        if (!buf) { buf = ctx.createBuffer(1, 64 * STEP, ctx.sampleRate); const c = buf.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = SINE[Math.floor(i / STEP)] / 32 - 1; }
+        const src = ctx.createBufferSource(), gain = ctx.createGain();
+        src.buffer = buf; src.loop = true; src.playbackRate.value = hz * 64 * STEP / ctx.sampleRate;
+        gain.gain.value = 0; gain.gain.setTargetAtTime(0.16, ctx.currentTime, 0.008);
+        src.connect(gain).connect(ctx.destination); src.start();
+        voice = { src, gain, key }; key.classList.add('on'); drawWave(hz);
+      }
+      $('keys').querySelectorAll('button').forEach((k) => {
+        k.addEventListener('pointerdown', (e) => { if (e.button) return; k.setPointerCapture(e.pointerId); start(k); });
+        ['pointerup', 'pointercancel', 'blur'].forEach((n) => k.addEventListener(n, () => voice?.key === k && stop()));
+        k.addEventListener('keydown', (e) => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) start(k); });
+        k.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+        k.addEventListener('click', (e) => { if (e.detail === 0) { start(k); setTimeout(stop, 500); } });
+        k.addEventListener('contextmenu', (e) => e.preventDefault());
+      });
+      addEventListener('visibilitychange', () => document.hidden && stop());
+      drawWave(REST);
+    })();
+
+    // ---- sorting visualizer ----
+    (() => {
+      const N = 32, box = $('bars'), msg = $('sort-msg');
+      const bars = Array.from({ length: N }, () => box.appendChild(document.createElement('i')));
+      let list = [], job = null, raf = 0, swaps = 0;
+      const paint = (a = -1, b = -1) => bars.forEach((el, i) => { el.style.transform = `scaleY(${list[i] / N})`; el.className = i === a || i === b ? 'a' : ''; });
+      const swap = (i, j) => { [list[i], list[j]] = [list[j], list[i]]; swaps += 1; };
+      const algos = {
+        *Bubble() { for (let i = 0; i < N - 1; i++) for (let j = 0; j < N - 1 - i; j++) if (list[j] > list[j + 1]) { swap(j, j + 1); yield [j, j + 1]; } },
+        *Insertion() { for (let i = 1; i < N; i++) for (let k = i; k > 0 && list[k - 1] > list[k]; k--) { swap(k - 1, k); yield [k - 1, k]; } },
+        *Selection() { for (let i = 0; i < N; i++) { let m = i; for (let j = i + 1; j < N; j++) if (list[j] < list[m]) m = j; if (m !== i) { swap(i, m); yield [i, m]; } } },
+      };
+      function halt() { cancelAnimationFrame(raf); job = null; $('sort').textContent = 'Sort'; }
+      function shuffle() {
+        halt(); list = Array.from({ length: N }, (_, i) => i + 1);
+        for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+        box.classList.remove('done'); paint(); msg.textContent = '';
+      }
+      function finish() { halt(); paint(); box.classList.add('done'); msg.textContent = `Sorted in ${swaps} swaps.`; }
+      function sort() {
+        if (job || box.classList.contains('done')) shuffle();
+        const name = document.querySelector('input[name=algo]:checked').value, gap = name === 'Selection' ? 110 : 16;
+        swaps = 0; job = algos[name](); msg.textContent = 'Sorting…'; $('sort').textContent = 'Restart';
+        if (calm.matches) { while (!job.next().done); return finish(); }
+        let due = 0;
+        const tick = (t) => { if (t >= due) { const n = job.next(); if (n.done) return finish(); paint(...n.value); due = t + gap - 4; } raf = requestAnimationFrame(tick); };
+        raf = requestAnimationFrame(tick);
+      }
+      $('sort').addEventListener('click', sort); $('shuffle').addEventListener('click', shuffle);
+      document.querySelectorAll('input[name=algo]').forEach((x) => x.addEventListener('change', () => { if (job || box.classList.contains('done')) shuffle(); }));
+      shuffle();
+    })();
 
     // ---- free throw game: the ball is the full stop after the name ----
     (() => {
@@ -395,6 +591,7 @@ const places = [
       const score = () => { tally.hidden = false; tally.textContent = `Streak ${streak}, best ${best}`; };
 
       function arm() { state = 'aim'; active = performance.now(); btn.textContent = 'Shoot'; msg.textContent = 'Stop the marker in the green to score.'; run(); }
+      function again() { state = 'aim'; active = performance.now(); btn.removeAttribute('aria-disabled'); msg.textContent = streak ? 'Swish. Go again.' : 'Go again.'; }
       function press() {
         if (state === 'rest') return arm();
         if (state !== 'aim') return;
@@ -404,15 +601,15 @@ const places = [
         measure();
         if (calm.matches) {
           if (kind === 'in') { b.x = g.dx; b.y = g.dy + 40 * g.k; place(); }
-          result(kind); state = 'done';
-          setTimeout(() => { b = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }; place(); state = 'aim'; run(); }, 1200);
+          result(kind); state = 'done'; btn.setAttribute('aria-disabled', 'true');
+          setTimeout(() => { b = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }; place(); again(); run(); }, 1200);
           return;
         }
         let tx = g.dx, ty = g.dy, top = g.top;
         if (kind === 'rim') { tx += g.dir * side * 50 * g.k; ty -= g.r; }
         if (kind === 'air') { tx = g.dx + g.dir * (side < 0 ? -150 : 30) * g.k; ty = side < 0 ? g.dy + 90 * g.k : g.dy - 160 * g.k; top = side < 0 ? g.top * 0.8 : Math.min(g.top, ty) - 30; }
         shot = { t: 0, tx, ty, p: lift(ty, Math.min(top, ty - 10)), kind, side };
-        state = 'fly'; sky.classList.add('flying'); run();
+        state = 'fly'; btn.setAttribute('aria-disabled', 'true'); sky.classList.add('flying'); run();
       }
       function result(kind) {
         if (kind === 'in') { streak += 1; msg.textContent = 'Swish.'; if (!calm.matches) confetti(); }
@@ -454,12 +651,12 @@ const places = [
           shot.t += dt;
           b.vy += 1700 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.vx * dt / g.r;
           if (b.y > g.floor) { b.y = g.floor; b.vy = Math.abs(b.vy) < 90 ? 0 : b.vy * -0.52; b.vx *= 0.8; }
-          if (shot.t > 1.5) { state = 'back'; shot.t = 0; shot.fx = b.x; shot.fy = b.y; shot.fa = b.a % (Math.PI * 2); }
+          if (shot.t > 1.15) { state = 'back'; shot.t = 0; shot.fx = b.x; shot.fy = b.y; shot.fa = b.a % (Math.PI * 2); }
         } else if (state === 'back') {
           shot.t = Math.min(1, shot.t + dt / 0.55);
           const t = shot.t, e = t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
           b.x = shot.fx * (1 - e); b.y = shot.fy * (1 - e) - 46 * Math.sin(Math.PI * e); b.a = shot.fa * (1 - e);
-          if (t === 1) { b = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }; state = 'aim'; active = now; sky.classList.remove('flying'); }
+          if (t === 1) { b = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }; again(); sky.classList.remove('flying'); }
         }
         if (state !== 'aim') place();
       }
