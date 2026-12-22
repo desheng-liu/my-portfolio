@@ -272,10 +272,6 @@ games.forEach((name, i) => { const c = [CYAN, PINK, AMBER][i], g = new THREE.Gro
   add(new THREE.BoxGeometry(0.62, 0.62, 0.02), std(0x191230, 0.35, 0.7), 0, 0.5, 0.76, g); for (const x of [-0.14, 0.14]) add(new THREE.BoxGeometry(0.13, 0.17, 0.02), lit(c, 1.3), x, 0.58, 0.775, g);
   add(new THREE.PlaneGeometry(1.44, 0.43), new THREE.MeshBasicMaterial({ map: mq, color: new THREE.Color(1.5, 1.5, 1.5) }), 0, 2.72, 0.63, g); pool(c, 4, 4, g.position.x, 1, 0.6, hall); cabs.push(g); });
 
-// ---------- rain ----------
-const rain = (() => { const v = [], e = []; for (let i = 0; i < 900; i++) { const x = (rnd() - 0.5) * 44, y = rnd() * 16, z = (rnd() - 0.5) * 44; v.push(x, y, z, x, y, z); e.push(0, 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('e', new THREE.Float32BufferAttribute(e, 1));
-  const m = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() } }, vertexShader: 'attribute float e; uniform float t; uniform vec3 c; varying float a; void main(){ vec3 p = position; p.y = mod(p.y - t*19., 16.); p.xz = mod(p.xz - c.xz + 22., 44.) - 22. + c.xz; p.y += e*.42 + max(c.y - 9., 0.); float d = distance(p, c); a = e * smoothstep(1.5, 4., d) * smoothstep(24., 10., d); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }', fragmentShader: 'varying float a; void main(){ gl_FragColor = vec4(vec3(.62,.55,.95) * a * .5, 1.); }' })); m.frustumCulled = false; scene.add(m); return m; })();
-
 // ---------- looks ----------
 const V3 = (...a) => new THREE.Vector3(...a);
 const THEMES = {
@@ -302,7 +298,7 @@ function keys() {
     [0.47, c ? [22, 2.6, -24] : [21, 1.7, -24.8], c ? [27, 3.4, -37] : [24.5, 2.5, -37], c ? 60 : 48], [0.57, c ? [70, 2.5, -24.5] : [74, 1.7, -24.6], c ? [76.5, 3.4, -37] : [75.5, 2.5, -37], c ? 60 : 48], [0.62, [96, 14, -20], [118, 8, -44], 52], [0.66, [104, 58, -8], [116, 40, -40], 52]];
   const B = [[0.66, c ? [74, 62, 74] : [84, 58, 62], [55, 0, 6], c ? 50 : 42], [0.73, c ? [72, 40, 60] : [84, 22, 46], c ? [68, 3, 16] : [60, 2, 15], c ? 50 : 42], [0.79, c ? [68, 38, 57] : [78, 21, 45], c ? [64, 3, 14] : [56, 2, 13], c ? 50 : 42], [0.85, c ? [6, 36, 42] : [18, 20, 34], c ? [0, 3, -2] : [-7, 2, -4], c ? 50 : 42], [0.89, c ? [5, 36, 38] : [17, 20, 31], c ? [1, 3, -4] : [-6, 2, -7], c ? 50 : 42], [0.96, c ? [30, 40, -42] : [47, 23, -48], c ? [27.5, 3, -86] : [20, 2, -90], c ? 50 : 42], [1, c ? [30, 38, -45] : [46, 21, -52], c ? [27.5, 3, -88] : [20, 2, -92], c ? 50 : 42]];
   const D = [[0.58, [-8, 13, 26], [0, 0, -4], 50], [0.615, c ? [0, 11, 32] : [-0.6, 6.2, 14.5], c ? [0, 3.1, 0] : [-2.2, 1.9, -0.5], 48], [0.675, c ? [0.3, 10.6, 31] : [0.4, 5.8, 13.8], c ? [0, 3.1, 0] : [-1.9, 2, -0.5], 48],
-    [0.715, c ? [40, 5, 33] : [38.6, 3.4, 17], c ? [40, 1.6, 0] : [37.6, 2.6, 0], 48], [0.775, c ? [40.4, 4.6, 31.5] : [39.4, 3.1, 16], c ? [40, 1.6, 0] : [37.9, 2.6, 0], 48], [0.815, c ? [80, 2.6, 22] : [78.3, 2.2, 11.4], c ? [80, 5, 0] : [76.9, 1.65, 0], 46], [0.86, c ? [80.2, 2.5, 21] : [78.8, 2.1, 10.8], c ? [80, 5, 0] : [77, 1.65, 0], 46], [0.88, [80, 5, 5], [80, 9, -14], 52]];
+    [0.715, c ? [40, 5, 33] : [38.6, 3.4, 17], c ? [40, 1.6, 0] : [36.5, 2.9, 0], 48], [0.775, c ? [40.4, 4.6, 31.5] : [39.4, 3.1, 16], c ? [40, 1.6, 0] : [36.8, 2.9, 0], 48], [0.815, c ? [80, 2.6, 22] : [78.3, 2.2, 11.4], c ? [80, 5, 0] : [76.9, 1.65, 0], 46], [0.86, c ? [80.2, 2.5, 21] : [78.8, 2.1, 10.8], c ? [80, 5, 0] : [77, 1.65, 0], 46], [0.88, [80, 5, 5], [80, 9, -14], 52]];
   const E = [[0.88, [9, 12, 13], [0, 2, -8], 52], [0.935, c ? [0.7, 1.5, 8.6] : [3.6, 1.35, 4.2], c ? [0.2, 6.1, -5.7] : [-2.9, 2.5, -5.7], c ? 54 : 50], [1, c ? [0.6, 1.35, 7.8] : [3.2, 1.2, 3.6], c ? [0.2, 6, -5.7] : [-2.8, 2.55, -5.7], c ? 54 : 50]];
   return [A, B, D, E].map((q) => q.map(([p, a, b, f]) => ({ p, v: [...a, ...b, f] })));
 }
@@ -322,12 +318,11 @@ let shake = 0, pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 let lastT = 0;
 function draw(p, t) {
   const v = sample(p), n = act(p), city3 = n === 1, inHall = n === 2, up = n === 0 || n === 3, q = n < 2 ? old(p) : 0, dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
-  night.visible = up; land.visible = city3; hall.visible = inHall; rain.visible = up && !calm; sky.material.uniforms.k.value = up ? 0 : 1;
+  night.visible = up; land.visible = city3; hall.visible = inHall; sky.material.uniforms.k.value = up ? 0 : 1;
   scene.fog.density = up ? 0.0085 * TH.fogK : city3 ? 0.0052 : 0.016; scene.fog.color.set(up ? TH.fog : city3 ? 0x0a0a1c : 0x0b0618); renderer.toneMappingExposure = up ? TH.exp : 1.3;
   const par = calm ? 0 : 1, amp = city3 ? 2 : 0.35;
   cam.position.set(v[0] + pointer.sx * amp * par + Math.sin(t * 40) * shake * 0.05, v[1] - pointer.sy * amp * 0.5 * par + Math.cos(t * 47) * shake * 0.06, v[2]); cam.fov = v[6]; cam.updateProjectionMatrix(); cam.lookAt(v[3], v[4], v[5]); cam.updateMatrixWorld();
   const cx = n === 0 ? mix(mix(2.5, tall ? 3.4 : 5.4, ss(0.12, 0.4, q)), v[3] + (tall ? 0.2 : 2.2), ss(0.4, 0.47, q)) : 9; car.position.set(cx, 0, RZ + 1.9); car.wheels.forEach((w) => { w.rotation.z = -cx / 0.34; });
-  if (rain.visible) { rain.material.uniforms.t.value = t % 1000; rain.material.uniforms.c.value.copy(cam.position); }
   $('cloud').style.opacity = Math.max(jump, ...CUTS.map((c) => ss(c - 0.014, c - 0.002, p) * (1 - ss(c + 0.002, c + 0.018, p))));
   for (const k of panels) { const o = Math.min(k.a <= 0 ? 1 : ss(k.a, k.a + 0.012, p), k.b >= 1 ? 1 : 1 - ss(k.b - 0.012, k.b, p)); if (o === k.o) continue; k.o = o; k.el.style.opacity = o; k.el.classList.toggle('live', o > 0.5); k.el.style.transform = calm ? '' : `translateY(${(1 - o) * (p < (k.a + k.b) / 2 ? 26 : -26)}px)`; }
   if (city3) {
