@@ -39,6 +39,9 @@ const games = [
   <meta property="og:description" content="Software engineer in Dallas, Texas. Background, current work and contact details." />
   <meta property="og:image" content={`${site}/neon-court.jpg`} />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Desheng" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231b1a18' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8742e'/%3E%3Cpath d='M2 32H62M32 2V62M11 11C21 22 21 42 11 53M53 11C43 22 43 42 53 53'/%3E%3C/g%3E%3C/svg%3E" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: 'Desheng Liu', jobTitle: 'Software Engineer',
@@ -69,7 +72,7 @@ const games = [
 
     /* without the 3D scene, this is a normal page */
     #gl, #cloud, .lab, .needs { display: none; }
-    main { background: url(/neon-court.jpg) center top / auto 100vh no-repeat; } .p { padding: 56px var(--gut); max-width: 60rem; } #hero { min-height: 100vh; display: flex; align-items: flex-end; }
+    main { background: linear-gradient(transparent 50vh, rgba(7, 4, 20, .9) 88vh, #070414 100vh) top / 100% 100vh no-repeat, url(/neon-court.jpg) center top / auto 100vh no-repeat; } @media (max-width: 800px) { main { background: linear-gradient(transparent 50vw, #070414 86vw) 0 72px / 100% 87vw no-repeat, url(/neon-court.jpg) 50% 72px / 154vw auto no-repeat; } #hero { min-height: calc(87vw + 200px); } } .p { padding: 56px var(--gut); max-width: 60rem; } #hero { min-height: 100vh; display: flex; align-items: flex-end; }
     .p p { margin-top: 14px; max-width: 33rem; } .offer { margin-top: 24px; width: min(350px, 100%); padding: 18px 22px 22px; border-radius: 18px; background: var(--glass); border: 1px solid var(--line); font-weight: 500; }
     .offer dl { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 11px 18px; align-items: center; color: var(--soft); } .offer dd { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); } .offer i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
     .games { list-style: none; margin-top: 22px; } .games a { display: block; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none; } .games li:last-child a { border-bottom: 1px solid var(--line); } .games b { display: block; font-weight: 500; font-size: 1.4rem; line-height: 1.25; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
