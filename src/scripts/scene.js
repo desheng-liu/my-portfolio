@@ -13,6 +13,7 @@ const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.283 * rn
 const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: test });
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const SHADOW = innerWidth < 800 ? 1024 : 2048; renderer.shadowMap.autoUpdate = false;
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x101a33, 0.0085);
 const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 900);
 const tex = (w, h, draw, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
@@ -99,12 +100,12 @@ for (const [x, z, power, shadow] of [[-10.6, -5.5, 900, true], [10.6, -3, 620, f
   for (let i = 0; i < 6; i++) add(new THREE.CircleGeometry(0.2, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 7.6, 5.6) }), (i % 3 - 1) * 0.56, i < 3 ? 0.21 : -0.21, 0.01, head);
   lampGlows.push(glow(0xffdca8, 7.5, top.x, top.y, top.z + 0.3, 0.75), glow(0xffc98a, 22, top.x, top.y, top.z + 0.3, 0.18));
   const s = new THREE.SpotLight(0xffd9a6, power, 60, 0.72, 0.7, 1.75); s.position.copy(top); s.target.position.copy(aim); night.add(s, s.target); floods.push({ s, power, x });
-  if (shadow) { s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0004; s.shadow.radius = 5; s.shadow.camera.near = 3; s.shadow.camera.far = 32; }
+  if (shadow) { s.castShadow = true; s.shadow.mapSize.set(SHADOW, SHADOW); s.shadow.bias = -0.0004; s.shadow.radius = 5; s.shadow.camera.near = 3; s.shadow.camera.far = 32; }
   const len = 15, cone = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 6.2, len, 48, 1, true), beamMat(shadow ? 0.2 : 0.14));
   const dir = aim.clone().sub(top).normalize(); cone.position.copy(top).addScaledVector(dir, len / 2); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir); night.add(cone); cones.push(cone);
 }
 const hemi = new THREE.HemisphereLight(0x3f62a8, 0x1a1410, 0.75); night.add(hemi);
-const sunL = new THREE.DirectionalLight(0xffa35c, 0); sunL.position.set(-26, 9, -30); sunL.target.position.set(0, 0, 2); sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sunL.shadow.bias = -0.0006; sunL.shadow.radius = 4; night.add(sunL, sunL.target);
+const sunL = new THREE.DirectionalLight(0xffa35c, 0); sunL.position.set(-26, 9, -30); sunL.target.position.set(0, 0, 2); sunL.shadow.mapSize.set(SHADOW, SHADOW); Object.assign(sunL.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sunL.shadow.bias = -0.0006; sunL.shadow.radius = 4; night.add(sunL, sunL.target);
 const rimLight = new THREE.DirectionalLight(0x5d8cff, 0.35); rimLight.position.set(6, 9, -20); night.add(rimLight);
 
 // ---------- hoop ----------
@@ -152,11 +153,11 @@ add(new THREE.BoxGeometry(360, 0.16, 2.2), std(0x3a4150, 0.9), 110, 0.08, RZ - 5
 for (let i = 0; i < 17; i++) { const x = -27 + i * 17; if (i === 1 || i === 2) continue; add(new THREE.CylinderGeometry(0.07, 0.1, 7, 8), steel, x, 3.5, RZ - 5.4); add(new THREE.BoxGeometry(0.14, 0.1, 2), steel, x, 7, RZ - 4.5); const c = i % 2 ? CYAN : PINK; add(new THREE.BoxGeometry(0.1, 0.06, 1.7), lit(c, 6), x, 6.92, RZ - 4.3); glow(c, 4.2, x, 6.9, RZ - 4, 0.75); pool(c, 13, 14, x, RZ - 0.6, 0.5); pool(c, 1.6, 13, x, RZ + 1, 0.55); }
 const car = new THREE.Group(); night.add(car);
 { const L = 4.7, sh = new THREE.Shape(); sh.moveTo(-L / 2, 0.42); sh.quadraticCurveTo(-L / 2 - 0.02, 0.92, -2.1, 1.0); sh.lineTo(-1.6, 1.04); sh.quadraticCurveTo(-0.9, 1.46, -0.1, 1.47); sh.quadraticCurveTo(0.6, 1.46, 1.12, 1.02); sh.quadraticCurveTo(2.0, 0.95, 2.3, 0.72); sh.quadraticCurveTo(L / 2 + 0.03, 0.55, L / 2, 0.36); sh.lineTo(1.92, 0.3); sh.absarc(1.48, 0.34, 0.42, 0, Math.PI, false); sh.lineTo(-1.04, 0.28); sh.absarc(-1.44, 0.34, 0.42, 0, Math.PI, false); sh.lineTo(-L / 2, 0.42);
-  let body = new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.1, bevelSegments: 6, curveSegments: 18 }); body.translate(0, 0, -0.75); 
+  let body = new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.1, bevelSegments: 4, curveSegments: 12 }); body.translate(0, 0, -0.75); 
   // Narrow the cabin and the ends. Normals are carried through the bend exactly, so reflections stay smooth along the panels.
   const width = (x, y) => { const up = clamp((y - 0.98) / 0.5), end = clamp((Math.abs(x) - 1.55) / 0.85), side = 0.05 * Math.sin(clamp((y - 0.35) / 0.65) * Math.PI); return 1 - 0.27 * ss(0, 1, up) - 0.16 * end * end + side; };
   const taper = (geo) => { const q = geo.attributes.position, m = geo.attributes.normal, e = 0.004; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), f = width(x, y), k = m.getZ(i) * z / f, n = new THREE.Vector3(m.getX(i) - k * (width(x + e, y) - width(x - e, y)) / (2 * e), m.getY(i) - k * (width(x, y + e) - width(x, y - e)) / (2 * e), m.getZ(i) / f).normalize(); q.setZ(i, z * f); m.setXYZ(i, n.x, n.y, n.z); } q.needsUpdate = m.needsUpdate = true; };
-  body = new TessellateModifier(0.22, 6).modify(toCreasedNormals(body, 0.7)); taper(body);
+  body = new TessellateModifier(0.36, 5).modify(toCreasedNormals(body, 0.7)); taper(body);
   add(body, new THREE.MeshPhysicalMaterial({ color: 0xc01a2e, roughness: 0.26, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.6, emissive: 0x1c0208 }), 0, 0, 0, car);
   const gl = new THREE.Shape(); gl.moveTo(-1.42, 1.06); gl.quadraticCurveTo(-0.85, 1.42, -0.1, 1.43); gl.quadraticCurveTo(0.5, 1.42, 0.98, 1.06); gl.closePath(); const gg = new THREE.ExtrudeGeometry(gl, { depth: 1.86, bevelEnabled: false }); gg.translate(0, 0, -0.93); taper(gg); add(gg, std(0x06070c, 0.05, 0.8, { envMapIntensity: 2.4 }), 0, 0, 0, car); for (const z of [-0.95, 0.95]) { add(new THREE.BoxGeometry(2.0, 0.09, 0.05), std(0x08090d, 0.5), 0.02, 0.3, z * 0.96, car); add(new THREE.BoxGeometry(0.012, 0.52, 0.02), std(0x2a0308, 0.7), -0.12, 0.72, z * 0.985, car); add(new THREE.BoxGeometry(0.2, 0.03, 0.03), std(0xdfe4ee, 0.2, 1), -0.4, 0.88, z * 0.99, car); add(new THREE.BoxGeometry(0.2, 0.13, 0.12), std(0xa51626, 0.3, 0.5), 0.86, 1.06, z * 1.02, car); } const post = new THREE.BoxGeometry(0.07, 0.42, 1.88, 1, 6, 1); post.translate(-0.12, 1.24, 0); taper(post); add(post, std(0x10040a, 0.4, 0.3), 0, 0, 0, car);
   car.wheels = []; for (const x of [-1.44, 1.48]) for (const z of [-0.78, 0.78]) { const w = new THREE.Group(); w.position.set(x, 0.34, z); car.add(w); const t = add(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 32), std(0x0b0c0f, 0.9), 0, 0, 0, w); t.rotation.x = Math.PI / 2; for (let i = 0; i < 5; i++) { const s = add(new THREE.BoxGeometry(0.07, 0.44, 0.26), std(0xcfd6e4, 0.22, 1, { envMapIntensity: 2 }), 0, 0, 0, w); s.rotation.z = i * Math.PI / 5; } const rim = add(new THREE.TorusGeometry(0.235, 0.022, 8, 36), std(0xe6ebf5, 0.2, 1, { envMapIntensity: 2 }), 0, 0, z > 0 ? 0.12 : -0.12, w); rim.castShadow = false; car.wheels.push(w); }
@@ -340,9 +341,10 @@ function draw(p, t) {
   }
   if (n !== 0 && !test && (G.state === 'fly' || G.state === 'drop' || G.state === 'back')) { G.state = 'aim'; btn.removeAttribute('aria-disabled'); }
   if (n === 3) ball.position.set(1.5, BR, -3.2); else if (n === 0 && lastN === 3) home(); lastN = n;
-  if (up) shakeNet(t); renderer.render(scene, cam);
+  if (up) { shakeNet(t); const b = ball.position, key = `${n} ${b.x} ${b.y} ${b.z}`; if (test || key !== shadowKey) { renderer.shadowMap.needsUpdate = true; shadowKey = key; } } // only the ball moves, so shadows are redrawn only with it
+  renderer.render(scene, cam);
 }
-const tmpC = new THREE.Color(); let jump = 0, lastN = 0;
+const tmpC = new THREE.Color(); let jump = 0, lastN = 0, shadowKey = '';
 
 // ---------- the shot ----------
 const G = { state: 'rest', m: 0.3, ph: 0.3, t: 0, streak: 0, best: 0, active: 0 };
@@ -434,6 +436,11 @@ let copyT; $('copy').addEventListener('click', async () => { try { await navigat
   size(); home(); if (G.best) $('tally').textContent = `Streak 0, best ${G.best}`; $('mark').style.transform = `translateX(${G.m * $('track').clientWidth}px)`;
   const from = location.hash.slice(1); if (panels.some((k) => k.el.id === from)) go(from);
   if (test) { window.seek = (p, ballAt, t = 3) => { P = p; home(); if (ballAt) ball.position.set(...ballAt); draw(p, t); draw(p, t); renderer.getContext().finish(); return [renderer.info.render.calls, renderer.info.render.triangles]; }; Object.assign(window, { G, stepGame: game, THREEball: ball, press, piano, wave, NOTE, sorter, stepSort, ready: true }); }
-  else { read(); P = goal; requestAnimationFrame((n) => { last = n; frame(n); }); }
-  document.documentElement.classList.add('up');
+  else {
+    // prepare materials off the main thread where the browser can, so the page never freezes: the court first, the other acts once it is on screen
+    const warm = (group) => { const was = [night, land, hall].map((g) => g.visible); [night, land, hall].forEach((g) => { g.visible = g === group; }); const done = renderer.compileAsync(group, cam, scene); [night, land, hall].forEach((g, i) => { g.visible = was[i]; }); return done; };
+    read(); P = goal; const first = [night, land, hall, night][act(P)]; await warm(first).catch(() => {});
+    requestAnimationFrame((n) => { last = n; frame(n); document.documentElement.classList.add('up'); (window.requestIdleCallback ?? ((f) => setTimeout(f, 1200)))(async () => { for (const g of [night, land, hall]) if (g !== first) await warm(g).catch(() => {}); }); });
+  }
+  if (test) document.documentElement.classList.add('up');
 })();
